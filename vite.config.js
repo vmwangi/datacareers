@@ -2,10 +2,13 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 
-// The site is served from https://<account>.github.io/<repo>/, so the build needs that folder
-// as its base path. The deploy workflow sets BASE_PATH from the repository name; locally it is /.
-export default defineConfig({
-  base: process.env.BASE_PATH || '/',
+// The live site is served from https://vmwangi.github.io/datacareers/, so the deploy build
+// (npm run deploy, which uses --mode pages) needs that folder as its base path. Locally it is /.
+// For a custom domain, change PAGES_BASE to '/'.
+const PAGES_BASE = '/datacareers/';
+
+export default defineConfig(({ mode }) => ({
+  base: process.env.BASE_PATH || (mode === 'pages' ? PAGES_BASE : '/'),
   plugins: [
     react(),
     // Offline support: after the first visit, every screen, the font and the illustrations are
@@ -23,4 +26,4 @@ export default defineConfig({
     })
   ],
   test: { environment: 'node', setupFiles: ['src/tests/setup.js'] }
-});
+}));

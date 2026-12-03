@@ -58,9 +58,15 @@ Repository: https://github.com/vmwangi/datacareers
 Live site: https://vmwangi.github.io/datacareers/  
 QR codes: https://vmwangi.github.io/datacareers/organizer
 
+Deploys run from your computer, not on GitHub:
 
-Pushing to `main` runs `.github/workflows/deploy.yml`: tests, build, publish to GitHub Pages.
-In the repository settings, set **Pages > Source** to **GitHub Actions**.
+```bash
+npm run deploy
+```
 
-The workflow builds with `BASE_PATH=/<repository name>/`. If you publish from a repository named
-`<account>.github.io` or use a custom domain, change `BASE_PATH` in the workflow to `/`.
+This runs the tests, builds the site for `/datacareers/`, and pushes the built files to the
+`gh-pages` branch. If any test fails, nothing is published. In the repository settings, set
+**Pages > Source** to **Deploy from a branch**, branch **gh-pages**, folder **/ (root)**.
+
+Keep `main` up to date too (`git push`), so the source code on GitHub matches the live site.
+For a custom domain, change `PAGES_BASE` in `vite.config.js` to `/`.
