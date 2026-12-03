@@ -40,6 +40,9 @@ describe('arrival', () => {
     fake();
     renderAt('/');
     expect(screen.getByText('Nairobi Data Science Community')).toBeTruthy();
+    expect(screen.getByText(C.event.goal)).toBeTruthy();
+    expect(screen.getByText('What you\'ll get out of it')).toBeTruthy();
+    C.event.agenda.forEach(a => expect(screen.getByText(a.title)).toBeTruthy());
     act(() => { fireEvent.change(screen.getByLabelText('First name (optional)'), { target: { value: 'Amina' } }); });
     act(() => { fireEvent.submit(document.getElementById('start')); });
     expect(path()).toBe('/stage');

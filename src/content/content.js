@@ -7,7 +7,21 @@ const CONTENT = {
   event: {
     name: 'Nairobi Data Science Community',
     line: 'Four questions about your first year in data. One track. Then a mission with your people.',
-    feedbackUrl: ''            // paste a form link to show it on the debrief screen
+    feedbackUrl: '',           // paste a form link to show it on the debrief screen
+
+    /* the front page: what the activity is for, what people get, and how the evening runs */
+    goal: 'Leave tonight knowing where you fit in data, and one clear step to grow your career.',
+    outcomes: [
+      'Find the data career track that fits you best, and the one closest to it.',
+      'Practise the five ideas from tonight\'s talk (depth, context, influence, leadership and growth) as decisions in a Kenyan workplace story.',
+      'Take away a card with your one move for the next 90 days, tailored to your experience.'
+    ],
+    agenda: [
+      { title: 'Find your lane', when: 'Now, about 2 minutes', text: 'One question about your experience, then 4 quick questions about the work you enjoy.' },
+      { title: 'Meet your circle', when: 'Straight after', text: 'Sit with the others on your track, with a mix of experience.' },
+      { title: 'Play the mission', when: 'After the panel and keynote, about 15 minutes', text: 'Five rounds, one decision each. Pick, show, debate, then lock your answer as a group.' },
+      { title: 'Take your card', when: 'At the end', text: 'See every answer explained and pick the one move you will start this week.' }
+    ]
   },
 
   /* ---- The seven tracks ---- */

@@ -41,8 +41,22 @@ export default function Welcome() {
         <div className="stack">
           <p className="eventname">{C.event.name}</p>
           <h1>Find your lane in data</h1>
-          <p className="lede">Imagine your first year on a data team. Answer 4 quick questions about it to find your track, then meet the others on it. It takes about 2 minutes.</p>
+          <p className="lede">{C.event.goal}</p>
         </div>
+
+        <section className="card stack stack--s" aria-label="What you will get out of it">
+          <h2 className="h3">What you'll get out of it</h2>
+          <ul className="targets">
+            {C.event.outcomes.map(o => <li key={o}><Icon name="target" /><span>{o}</span></li>)}
+          </ul>
+        </section>
+
+        <section className="card stack stack--s" aria-label="How it works">
+          <h2 className="h3">How it works</h2>
+          <ol className="steps">
+            {C.event.agenda.map(a => <li key={a.title}><div><b>{a.title}</b><span className="agenda__when">{a.when}</span><span>{a.text}</span></div></li>)}
+          </ol>
+        </section>
 
         <form id="start" className="stack stack--s" autoComplete="off" noValidate onSubmit={submit}>
           <div className="field">

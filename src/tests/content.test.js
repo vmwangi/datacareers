@@ -58,6 +58,15 @@ describe('event and tracks', () => {
   });
 });
 
+describe('the front page', () => {
+  it('states the goal, three outcomes and the agenda', () => {
+    expect(C.event.goal).toBeTruthy();
+    expect(C.event.outcomes).toHaveLength(3);
+    expect(C.event.agenda.map(a => a.title)).toEqual(['Find your lane', 'Meet your circle', 'Play the mission', 'Take your card']);
+    C.event.agenda.forEach(a => { expect(a.when).toBeTruthy(); expect(a.text).toBeTruthy(); });
+  });
+});
+
 describe('years in data', () => {
   it('offers the seven answers, each in a known band', () => {
     expect(C.stages.map(s => s.label)).toEqual(['None yet', 'Less than 1 year', '1 year', '2 years', '3 years', '4 to 5 years', 'More than 5 years']);

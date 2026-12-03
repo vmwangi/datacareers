@@ -805,3 +805,6 @@ html.is-big { font-size: 112.5%; }
 .brief .tag { white-space: normal; }
 /* long track names ("Data Strategy & Management") keep the code badge on screen */
 .trackcard__body h1 { min-width: 0; hyphens: auto; font-size: clamp(1.25rem, 7vw, 1.875rem); }
+
+/* front page agenda: when each part happens */
+.steps .agenda__when { display: block; font-size: .8125rem; font-weight: 700; color: var(--accent); margin: 1px 0 2px; }
