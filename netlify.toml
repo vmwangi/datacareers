@@ -1,0 +1,11 @@
+# Netlify: the site is served from the root (https://<site>.netlify.app/).
+# Tests run on your computer before deploying (npm run deploy:netlify), not on Netlify.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# Every screen loads the app, so a refresh or a shared link on /quiz or /mission/round works
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

@@ -54,9 +54,24 @@ The build copies `index.html` to `404.html`, so a refresh or a shared link on an
 
 ## Deploy
 
-Repository: https://github.com/vmwangi/datacareers  
-Live site: https://vmwangi.github.io/datacareers/  
-QR codes: https://vmwangi.github.io/datacareers/organizer
+Repository: https://github.com/vmwangi/datacareers
+
+### Netlify (live)
+
+Live site: https://datacareers.netlify.app/
+QR codes: https://datacareers.netlify.app/organizer
+
+```bash
+npm run deploy:netlify
+```
+
+This runs the tests on your computer, builds the site and publishes it to Netlify. If any test
+fails, nothing is published. `netlify.toml` makes every screen load the app, so refreshes work.
+The first time on a new computer, sign in with `npx netlify-cli login`.
+
+### GitHub Pages (backup)
+
+GitHub Pages address: https://vmwangi.github.io/datacareers/
 
 Deploys run from your computer, not on GitHub:
 
