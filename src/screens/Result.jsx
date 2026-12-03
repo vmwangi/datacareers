@@ -28,8 +28,9 @@ export default function Result() {
   const t = T[shown], r = T[state.runnerUp], sc = state.scores || {};
   const exp = C.stages.find(x => x.id === state.stage);
   const a = sc[shown] || 0, b = sc[state.runnerUp] || 0;
-  // 8 is the most any track can score: four 2-point answers
-  const w = n => (bars ? Math.max(6, n / 8 * 100) : 0) + '%';
+  // the most any track can score: a 2-point answer in every question
+  const max = C.quiz.length * 2;
+  const w = n => (bars ? Math.max(6, n / max * 100) : 0) + '%';
 
   function change(id) {
     update(s => {

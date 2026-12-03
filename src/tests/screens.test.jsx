@@ -27,7 +27,7 @@ const option = letter => [...document.querySelectorAll('.opt')].find(b => b.quer
 
 /* a governance player who has finished the quiz, with 2 years in data */
 function player(extra = {}) {
-  return { ...freshState(), name: 'Amina', stage: 'y2', answers: [0, 0, 0, 0], track: 'DG', runnerUp: 'DE', scores: { DG: 8, DE: 3 }, matched: true, ...extra };
+  return { ...freshState(), name: 'Amina', stage: 'y2', answers: [0, 0, 0], track: 'DG', runnerUp: 'DE', scores: { DG: 6, DE: 1 }, matched: true, ...extra };
 }
 function inMission(m) {
   return player({ withGroup: true, mission: { ...newMission(), briefed: true, ...m } });
@@ -57,9 +57,9 @@ describe('arrival', () => {
     expect(saved().stage).toBe('y2');
     expect(screen.getByText(C.quiz[0].intro)).toBeTruthy();
 
-    // pick the Data Governance & Privacy answer in each of the four questions
+    // pick the Data Governance & Privacy answer in each of the three questions
     C.quiz.forEach((q, i) => {
-      expect(screen.getByText(i + 1 + ' of 4')).toBeTruthy();
+      expect(screen.getByText(i + 1 + ' of ' + C.quiz.length)).toBeTruthy();
       tap(button(q.a.find(a => a.two === 'DG').t)); tick(450);
     });
     expect(path()).toBe('/matching');

@@ -6,7 +6,7 @@ import { clock, freshState, LETTERS, makeOrder, newMission, resumeTarget, titleF
 describe('fresh state', () => {
   it('starts empty, with no track, mission, experience or move', () => {
     const s = freshState();
-    expect(s.answers).toEqual([null, null, null, null]);
+    expect(s.answers).toEqual([null, null, null]);
     expect(s.track).toBeNull();
     expect(s.mission).toBeNull();
     expect(s.stage).toBeNull();
@@ -62,7 +62,7 @@ describe('where a phone resumes', () => {
     expect(resumeTarget(s)).toBeNull();
     s.stage = 'y2';
     expect(resumeTarget(s)).toBe('/quiz');
-    s.answers = [0, null, null, null];
+    s.answers = [0, null, null];
     expect(resumeTarget(s)).toBe('/quiz');
     s.track = 'BI';
     expect(resumeTarget(s)).toBe('/result');

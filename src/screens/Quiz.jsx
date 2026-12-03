@@ -48,7 +48,7 @@ export default function Quiz() {
     <AppShell>
       <header className="quizbar">
         <button className="iconbtn" aria-label="Back" onClick={back}><Icon name="back" /></button>
-        <div className="lanes" role="progressbar" aria-label="Question progress" aria-valuemin="1" aria-valuemax="4" aria-valuenow={i + 1}>
+        <div className="lanes" role="progressbar" aria-label="Question progress" aria-valuemin="1" aria-valuemax={quiz.length} aria-valuenow={i + 1}>
           {quiz.map((_, n) => (
             <i key={n} className={(n < i || (n === i && picked !== null) ? 'is-done' : '') + (n === i && picked === null ? ' is-now' : '')} />
           ))}

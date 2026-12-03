@@ -6,10 +6,10 @@ export const LETTERS = ['A', 'B', 'C', 'D', 'E'];
 
 export function freshState() {
   return {
-    v: 2, name: '',
+    v: 3, name: '',
     stage: null,                       // years in data, asked before the quiz (not scored)
     order: null,                       // shuffled answer order for each quiz question
-    answers: [null, null, null, null], // chosen answer for each question (index into content)
+    answers: C.quiz.map(() => null),   // chosen answer for each question (index into content)
     track: null, runnerUp: null, scores: null,
     matched: false,                    // the matching moment has played
     withGroup: false,

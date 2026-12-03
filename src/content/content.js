@@ -6,7 +6,7 @@ const CONTENT = {
   /* ---- Event settings (edit these) ---- */
   event: {
     name: 'Nairobi Data Science Community',
-    line: 'Four questions about your first year in data. One track. Then a mission with your people.',
+    line: 'Three questions about your first year in data. One track. Then a mission with your people.',
     feedbackUrl: '',           // paste a form link to show it on the debrief screen
 
     /* the front page: what the activity is for, what people get, and how the evening runs */
@@ -18,7 +18,7 @@ const CONTENT = {
     ],
     habitsIntro: 'Every decision in the activity builds one of five habits that keep a data career growing:',
     agenda: [
-      { title: 'Find your lane', when: 'Now, about 2 minutes', text: 'One question about your experience, then 4 quick questions about the work you enjoy.' },
+      { title: 'Find your lane', when: 'Now, about 2 minutes', text: 'One question about your experience, then 3 quick questions about the work you enjoy.' },
       { title: 'Meet your circle', when: 'Straight after', text: 'Sit with the others on your track, with a mix of experience.' },
       { title: 'Play the mission', when: 'After the panel and keynote, about 15 minutes', text: 'Five real problems from a first year in your track\'s job. Pick, show, debate, then lock your answer as a group.' },
       { title: 'Take your card', when: 'At the end', text: 'See every answer explained and pick the one move you will start this week.' }
@@ -193,57 +193,49 @@ const CONTENT = {
   mixTip: 'Mix experience in each circle: try to include someone with 3 or more years and someone with under 2 years.',
 
   /* ---- The matching quiz ----
-     One short story runs through the four questions: your first year on the data team
-     of a growing Kenyan company. Each intro sets the scene and leads into its question.
-     Each answer gives 2 points to one track and 1 point to a related track.
+     One short story runs through the three questions: your first year on the data team
+     of a growing Kenyan company. Keep the words plain so anyone can answer quickly.
+     Every question has one answer for each of the seven tracks. Each answer gives
+     2 points to its track and 1 point to a related track.
      Answer order is shuffled on each phone. */
   quiz: [
     {
-      intro: 'Picture your first week on the data team at Tumaini Microfinance, a Kenyan lender with 2,000 staff in 15 offices. HR has six projects waiting, and your manager lets you choose one.',
-      q: 'Which project do you take?',
+      intro: 'Picture your first week on the data team at Tumaini Microfinance, a Kenyan lender with 2,000 staff. Your manager lets you choose your first project.',
+      q: 'Which project do you pick?',
       a: [
-        { t: 'Build the monthly staff dashboard every office head opens', two: 'BI', one: 'DA' },
-        { t: 'Build a model that predicts which staff are likely to resign', two: 'DS', one: 'DA' },
-        { t: 'Dig into why staff turnover rose last quarter', two: 'DA', one: 'DS' },
-        { t: 'Set up a pipeline that brings payroll, leave and hiring data together', two: 'DE', one: 'BI' },
-        { t: 'Work with HR leaders to decide which project gets funded first', two: 'ST', one: 'SY' },
-        { t: 'Set the rules for who can see salary and medical records', two: 'DG', one: 'DE' }
+        { t: 'Build a monthly staff dashboard for every office', two: 'BI', one: 'DA' },
+        { t: 'Predict which staff are likely to resign', two: 'DS', one: 'DA' },
+        { t: 'Find out why more staff left last quarter', two: 'DA', one: 'DS' },
+        { t: 'Bring payroll, leave and hiring data into one place', two: 'DE', one: 'BI' },
+        { t: 'Help HR leaders decide which project to fund first', two: 'ST', one: 'SY' },
+        { t: 'Explain the staff numbers to the bosses in a short, clear talk', two: 'SY', one: 'BI' },
+        { t: 'Decide who is allowed to see salary and medical records', two: 'DG', one: 'DE' }
       ]
     },
     {
-      intro: 'A month in, the HR director opens the Monday meeting with bad news: resignations in the Western offices have doubled this year, and nobody in the room agrees why.',
-      q: 'Where do you jump in?',
+      intro: 'A month in, the HR director has bad news: twice as many staff are leaving the Western offices this year, and nobody agrees why.',
+      q: 'How do you help?',
       a: [
-        { t: 'Break the resignations down by office, role and manager to find the cause', two: 'DA', one: 'SY' },
-        { t: 'Check that the Western offices\x27 HR records are complete and up to date', two: 'DE', one: 'BI' },
-        { t: 'Forecast how many more staff will leave if nothing changes', two: 'DS', one: 'DA' },
-        { t: 'Turn the findings into a clear story the managers can act on', two: 'SY', one: 'ST' },
-        { t: 'Agree with the office heads what to change, and how to track it', two: 'ST', one: 'SY' },
-        { t: 'Make sure exit interview data is handled fairly and lawfully', two: 'DG', one: 'ST' }
+        { t: 'Dig into the numbers to find the cause', two: 'DA', one: 'SY' },
+        { t: 'Check that the staff records are complete and correct', two: 'DE', one: 'BI' },
+        { t: 'Predict how many more will leave if nothing changes', two: 'DS', one: 'DA' },
+        { t: 'Explain what we found so managers act on it', two: 'SY', one: 'ST' },
+        { t: 'Agree with office heads what to change, and follow it up', two: 'ST', one: 'SY' },
+        { t: 'Make sure exit interview data is used fairly and lawfully', two: 'DG', one: 'ST' },
+        { t: 'Set up a simple report that tracks resignations every week', two: 'BI', one: 'DE' }
       ]
     },
     {
-      intro: 'The problem is fixed and your manager is pleased. As a thank you, the company will pay for one course to help you grow in your role.',
+      intro: 'The problem is fixed and your manager is pleased. As a thank you, the company will pay for one course of your choice.',
       q: 'Which course do you pick?',
       a: [
-        { t: 'Power BI or Tableau, from data model to finished dashboard', two: 'BI', one: 'SY' },
-        { t: 'Python and machine learning', two: 'DS', one: 'DA' },
-        { t: 'Advanced SQL and Excel for analysis', two: 'DA', one: 'BI' },
-        { t: 'Cloud data warehouses and pipeline tools', two: 'DE', one: 'DS' },
-        { t: 'Data visualisation and presenting to executives', two: 'SY', one: 'ST' },
-        { t: 'Data protection law and data governance', two: 'DG', one: 'ST' }
-      ]
-    },
-    {
-      intro: 'A year has passed, and it is time for your end-of-year review. Your manager asks what you are proudest of.',
-      q: 'Which result would you point to?',
-      a: [
-        { t: 'Every office head now works from one trusted staff report', two: 'BI', one: 'DA' },
-        { t: 'My resignation model helped us keep 50 key staff', two: 'DS', one: 'DE' },
-        { t: 'Payroll, leave and hiring data now land in one place each night', two: 'DE', one: 'BI' },
-        { t: 'My board presentation won funding for a staff training programme', two: 'SY', one: 'ST' },
-        { t: 'My team now makes its decisions on evidence, not opinion', two: 'ST', one: 'DA' },
-        { t: 'We passed our first data protection audit with no findings', two: 'DG', one: 'DE' }
+        { t: 'Power BI or Tableau: build dashboards', two: 'BI', one: 'DA' },
+        { t: 'Python and machine learning: make predictions', two: 'DS', one: 'DA' },
+        { t: 'SQL and Excel: answer questions with data', two: 'DA', one: 'DS' },
+        { t: 'Cloud and pipelines: move and store data', two: 'DE', one: 'DS' },
+        { t: 'Leading with data: run data projects and teams', two: 'ST', one: 'DG' },
+        { t: 'Presenting data: charts and talks people remember', two: 'SY', one: 'ST' },
+        { t: 'Data protection law: keep personal data safe', two: 'DG', one: 'ST' }
       ]
     }
   ],

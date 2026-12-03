@@ -1,6 +1,6 @@
 # Find Your Lane
 
-Phone-first React app for the Data Careers Meetup. Attendees answer 4 questions, get matched
+Phone-first React app for the Data Careers Meetup. Attendees answer 3 questions, get matched
 to one of six data career tracks, then play a 5-round group mission. No backend: progress is
 saved on the phone (localStorage keys start with `fyl:`).
 
@@ -28,7 +28,7 @@ After changing a mission question, run `npm test`. The deploy fails if a questio
 
 ## What attendees can do
 
-- Pick their career stage, answer 4 questions and get matched to one of seven tracks
+- Pick their career stage, answer 3 questions and get matched to one of seven tracks
 - Play a 5-round group mission built on the talk: Depth, Context, Influence, Leadership, Growth
 - Pick their one move on the takeaway card, save the card as an image, and download a 30-day calendar reminder
 - Turn on larger text or a sound when timers end
