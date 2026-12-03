@@ -65,12 +65,12 @@ export default function Briefing() {
             <p style={{ textWrap: 'pretty' }}>{ms.story}</p>
           </article>
 
-          <article className="card brief" aria-label="Five rounds, five ideas">
-            <h2>Five rounds, five ideas from tonight</h2>
+          <article className="card brief" aria-label="Your first year in five rounds">
+            <h2>Your first year in five rounds</h2>
             <ol className="steps">
-              {C.themes.map(t => <li key={t.name}><div><b>{t.name}</b><span>{t.line}</span></div></li>)}
+              {C.themes.map(t => <li key={t.name}><div><b>{t.moment}</b><span>Habit: {t.name}. {t.line}</span></div></li>)}
             </ol>
-            <p className="small muted">Each round is a decision at {ms.org}. Pick the move that puts the idea into practice.</p>
+            <p className="small muted">Each round is a real problem from this job at {ms.org}. Pick the move a strong {ms.role.replace(/ \(.*\)$/, '')} would make.</p>
           </article>
 
           <article className="card brief" aria-label="How a round works">

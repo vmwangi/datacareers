@@ -1,184 +1,184 @@
-/* Data Governance & Privacy: Afya Mtaani. One idea from the talk per round: Depth, Context, Influence, Leadership, Growth. */
+/* Data Governance & Privacy: Afya Mtaani. Five real problems from the first year in this career. */
 export default {
   org: 'Afya Mtaani',
-  role: 'Data Governance & Privacy Lead',
+  role: 'Junior Data Governance & Privacy Officer',
   setting: 'a network of 60 community clinics with a patient app',
-  story: 'You are the Data Governance & Privacy Lead at Afya Mtaani, a network of 60 community clinics with a patient app that holds diagnoses, test results and phone numbers. Your job is to keep that data safe and lawful without slowing down care. This year is about growing your career here, one decision at a time.',
+  story: 'You have just joined Afya Mtaani as a Junior Data Governance & Privacy Officer. Its 60 community clinics and patient app hold diagnoses, test results and phone numbers, some of the most sensitive data in Kenya. This year you will meet the problems this job exists to solve: knowing what data you hold, using it lawfully, and keeping patients\' trust.',
   rounds: [
     {
       theme: 'Depth',
-      title: 'The AI first draft',
-      scene: 'January. The board wants a privacy policy and an impact assessment for the new booking feature by Friday. Wambui, the product lead, pastes both into the team chat. "An AI tool wrote these in ten minutes," she says. "Can we just sign and publish?"',
-      ask: 'What do you do?',
+      title: 'The data map',
+      scene: 'Week two. Wambui, the product lead, pastes an AI-written privacy policy into the team chat. "It took ten minutes," she says. "Sign it and we publish on Friday." Nobody has yet listed what patient data the 60 clinics collect, where it is stored, or who it is shared with.',
+      ask: 'What do you do first?',
       best: 'B',
       options: [
         {
-          t: 'Hire a law firm to write both documents from scratch',
+          t: 'Hire a law firm to write the policy from scratch',
           kind: 'elsewhere',
-          why: 'A fair choice for a complex merger or a court case. Here it costs weeks and a large fee for work you are trained to check yourself, and the booking feature waits.'
+          why: 'A fair choice for a merger or a court case. Here it costs weeks and a big fee, and the firm will still ask you the same question: what data do you hold and where does it go?'
         },
         {
-          t: 'Use the drafts, then check them against the Act',
+          t: 'Map the clinics\' data, then fix the AI draft',
           kind: 'best',
-          why: 'The tool saves you two days of typing. Your check finds that the draft promises patients a right the Act does not give, and misses that health data is sensitive personal data. You fix both, sign on Thursday, and the board sees what your judgement adds.'
+          why: 'You spend two days with clinic staff and the app team building a simple data map. It shows lab results going to a WhatsApp group and phone numbers going to an SMS vendor. The AI draft mentions neither. You fix the draft against the map and the Act, and now the policy describes what really happens.'
         },
         {
-          t: 'Publish the drafts now, since the tool writes fast',
+          t: 'Publish the AI draft now, since it reads so well',
           kind: 'mistake',
-          why: 'It reads well, which is why it is tempting. In March a patient points out that the policy names a law from another country. The ODPC asks questions, and nobody at Afya Mtaani can explain what the document means.'
+          why: 'It sounds professional, which is why it is tempting. In March a patient asks why her results reached an SMS vendor the policy never mentions. The ODPC asks questions, and nobody can explain the document.'
         },
         {
-          t: 'Ask a colleague in legal to skim the drafts first',
+          t: 'Check the draft line by line against the Act',
           kind: 'partial',
-          why: 'A second pair of eyes helps, but a quick skim catches typos, not wrong promises. The deeper check is your job, and it is the part of your craft people will come to trust.'
+          why: 'Checking the law is part of the job. But a policy can match the Act word for word and still be wrong about Afya Mtaani, because nobody has checked what the clinics actually do with the data.'
         },
         {
-          t: 'Book a course on AI tools for policy writing first',
+          t: 'Copy the privacy policy of a big Nairobi hospital',
           kind: 'elsewhere',
-          why: 'Useful when you are new to the tools. Here the draft is already in front of you, Friday is close, and the gap is not the tool but checking its work against the law.'
+          why: 'Borrowing a good structure helps when you start from nothing. Here it gives you a second document written for someone else\'s data, with the same gap as the AI draft.'
         }
       ],
-      note: 'Field Note: AI can write a first draft of almost anything now. What it cannot do is know the Data Protection Act as well as you. Go deep on the law and principles, and let the tool do the typing.'
+      note: 'Field Note: Governance starts with a data inventory: what you collect, why, where it lives and who receives it. Every policy, consent form and breach plan is built on that map, and AI drafts are only as good as the facts you check them against.'
     },
     {
       theme: 'Context',
-      title: 'The shared tablet',
-      scene: 'March. Your new rule says staff must log out of the patient app after every patient. At a Kibera clinic you find one tablet logged in all day, shared by four nurses. Nurse Akinyi shrugs. "Logging in takes two minutes. I have forty patients waiting."',
+      title: 'The pharmacy SMS deal',
+      scene: 'March. Otieno from marketing has a deal with a pharmacy chain. "We send diabetes patients SMS offers on their medicine," he says. "Can you pull the list by Monday?" The patients gave their phone numbers for appointment reminders. The list would show who has diabetes.',
       ask: 'What do you do?',
       best: 'D',
       options: [
         {
-          t: 'Send all clinics a firm reminder of the access rule',
+          t: 'Pull the list, since the data already belongs to us',
           kind: 'mistake',
-          why: 'It feels like doing your job, which is why it is tempting. The nurses read it, nod, and keep sharing the tablet, because the queue has not changed. Rules written without context get worked around.'
+          why: 'It feels like helping a colleague, which is why it is tempting. But patients shared their numbers for reminders, not offers, and a diagnosis is sensitive data. One complaint to the ODPC and the deal becomes a headline.'
         },
         {
-          t: 'Call the clinic managers and ask why it is ignored',
+          t: 'Share the list with the pharmacy under a contract',
+          kind: 'elsewhere',
+          why: 'A data sharing contract is right when a partner works on your behalf for a purpose patients agreed to. Here a contract does not change the purpose, so it makes an unlawful use look tidy.'
+        },
+        {
+          t: 'Refuse the request, citing the Data Protection Act',
           kind: 'partial',
-          why: 'Asking why is the right instinct. But managers sit in the back office, and you get their guess, not what happens at the reception desk with forty patients waiting.'
+          why: 'You protect the patients, and you are right that this use needs consent. But Otieno leaves with a "no" and no idea what he can do, so next time he does not ask you first.'
         },
         {
-          t: 'Buy fingerprint readers for every clinic tablet',
-          kind: 'elsewhere',
-          why: 'Faster logins may well be part of the answer later. Buying them now spends the budget before you know what the nurses need, and the readers may not suit gloved hands.'
-        },
-        {
-          t: 'Spend a day at the clinic watching nurses work',
+          t: 'Ask what Otieno needs and what patients agreed to',
           kind: 'best',
-          why: 'You sit at reception from 8am. You see that nurses switch patients every three minutes and the login is a long password. With them you design a four-digit PIN and a short auto-lock. Within a month, shared logins drop, and the nurses helped write the rule.'
+          why: 'Otieno\'s real goal is patients who keep taking their medicine. You check the consent records: reminders only. Together you plan refill reminders from Afya Mtaani itself, plus a clear opt-in for pharmacy offers. Six hundred patients opt in, and marketing now brings you in early.'
         },
         {
-          t: 'Audit the login records across all 60 clinics',
+          t: 'Run a full impact assessment before deciding at all',
           kind: 'elsewhere',
-          why: 'An audit helps when you do not know how big a problem is. Here you already know it happens. The logs will show you how often, but not why, and why is what you need to fix it.'
+          why: 'An impact assessment fits new, high-risk processing like a new app feature. Here the first question is simpler: is this a purpose patients agreed to? A month of paperwork answers it too late.'
         }
       ],
-      note: 'Field Note: Before you write a rule, ask who will follow it and what they are trying to do. A day at a clinic reception teaches you more than a week of policy reading.'
+      note: 'Field Note: Purpose limitation is the question you will ask most: what did people agree to when they gave us this data? Behind most risky requests is a fair business goal, and the job is finding a lawful way to reach it.'
     },
     {
       theme: 'Influence',
-      title: 'Ten minutes with leadership',
-      scene: 'June. You find the patient app sends phone numbers and diagnosis codes to an outside analytics company. You get ten minutes at the leadership meeting. Before it starts, Otieno from marketing warns you, "Keep it short. Last time the legal talk lost the room."',
-      ask: 'How do you present it?',
+      title: 'The stolen laptop',
+      scene: 'Friday, 7pm. A clinic manager\'s laptop is stolen on a matatu in Thika. It is not encrypted and holds 900 HIV test results. Leadership meets at 9am Saturday. Dr. Mwangi, the medical director, calls you. "Tell me what we must do and when. Not a law lecture."',
+      ask: 'How do you brief leadership?',
       best: 'A',
       options: [
         {
-          t: 'Give the risk, the fix and the cost in one minute',
+          t: 'Lead with the 72-hour deadline and one decision',
           kind: 'best',
-          why: 'You say: "Our app shares patients\' diagnoses with an analytics firm. I recommend we switch it off this week. It costs us one marketing report." One chart shows what leaves the app. Dr. Mwangi approves it in the meeting, and the legal detail goes in the appendix.'
+          why: 'You say: "We must notify the Data Commissioner by Monday evening and tell the 900 patients carefully. I need your approval now." You add one page on the risk to patients and the fix: encrypt every laptop this month. Leadership approves in ten minutes.'
         },
         {
-          t: 'Walk the room through each relevant part of the Act',
+          t: 'Walk leadership through the breach rules in the Act',
           kind: 'mistake',
-          why: 'It feels thorough, and you know the law well, which is why it is tempting. By minute six people are on their phones, and the meeting ends with "let\'s discuss next month" while the data keeps flowing.'
+          why: 'You know the law well, which is why it is tempting. By slide six people are asking about the police report, and the meeting ends without a decision while the 72-hour clock keeps running.'
         },
         {
-          t: 'Lead with the fix, then show all twelve charts',
+          t: 'Give the decision, then the full forensic timeline',
           kind: 'partial',
-          why: 'Leading with the answer is right. But twelve charts bury it, the questions drift to chart nine, and the decision slips. One chart, one message would have closed it.'
+          why: 'Leading with the decision is right. But twenty minutes on who logged in when buries it, and the questions drift. The timeline belongs in the incident file, not the meeting.'
         },
         {
-          t: 'Invite the analytics firm to present their own side',
+          t: 'Email a detailed incident report and skip the call',
           kind: 'elsewhere',
-          why: 'Hearing a vendor is fair when you are choosing one. Here it hands your ten minutes to the company with the most to lose, and leadership leaves unsure what to do.'
+          why: 'A written report suits a small incident that can wait for Monday. This one has a legal deadline and real harm to patients, and the email sits unread over the weekend.'
         },
         {
-          t: 'Send a detailed written report and skip the meeting',
+          t: 'Ask the IT vendor to brief leadership on the theft',
           kind: 'elsewhere',
-          why: 'A written report suits a decision that can wait. This one cannot. The report sits unread in four inboxes, and patient data leaves the app for another month.'
+          why: 'The vendor can explain the device. But leadership needs to hear about risk to patients and legal duties, and handing over the briefing leaves nobody saying what to decide.'
         }
       ],
-      note: 'Field Note: An insight only counts when someone acts on it. Say what you found and what you would do in the first minute, in the language of patients, money and risk.'
+      note: 'Field Note: Under the Data Protection Act, a serious breach must be reported to the Data Commissioner within 72 hours of finding it. In a breach, leaders need three things fast: what happened, what it means for patients, and what you need them to decide.'
     },
     {
       theme: 'Leadership',
-      title: 'Sixty clinics, one lead',
-      scene: 'September. Every week clinics ask you the same things. "Can I send results on WhatsApp?" "Can a husband collect his wife\'s file?" You cannot reach all 60 clinics yourself. Dr. Mwangi offers, "Shall I hire you three staff to answer these questions?"',
+      title: 'Names removed, not anonymous',
+      scene: 'August. A university asks for two years of TB records for a study. Juma, the data analyst, has already deleted the names. "It is anonymous now," he says. "I just need someone to sign." The file still has birth dates, villages and visit dates. Nobody at Afya Mtaani owns research data requests.',
       ask: 'What do you do?',
       best: 'E',
       options: [
         {
-          t: 'Answer every question yourself to keep quality high',
+          t: 'Sign it off, since Juma has removed all the names',
           kind: 'mistake',
-          why: 'It feels responsible, and you do give the best answers, which is why it is tempting. Replies take a week, clinics stop asking, and they guess instead. You become the bottleneck.'
+          why: 'It is quick and Juma sounds sure, which is why it is tempting. But in a small village, a birth date and a TB visit can point to one person. A patient is recognised, and trust in the clinic drops.'
         },
         {
-          t: 'Write a clear guide to the top questions for clinics',
+          t: 'Ask the university ethics board to decide for you',
+          kind: 'elsewhere',
+          why: 'Ethics approval is needed for the study. But the board judges the research, not how Afya Mtaani shares its data. That decision stays with the clinics, and someone has to own it.'
+        },
+        {
+          t: 'Strip birth dates and villages, then send the file',
           kind: 'partial',
-          why: 'A good guide raises the standard, and questions drop. But a document cannot handle the new case at a Busia clinic on a busy Tuesday. People on the ground still need someone to ask.'
+          why: 'You fix this file, and the study goes ahead safely. But the next request lands on Juma\'s desk the same way, because nothing has changed about who checks and signs.'
         },
         {
-          t: 'Accept the three hires and become their full manager',
+          t: 'Hire an outside firm to anonymise the data for you',
           kind: 'elsewhere',
-          why: 'Managing a team is a fine path if you choose it on purpose. Here you would drift into it, spend your weeks on rotas and reviews, and lose the time you wanted for deep privacy work.'
+          why: 'Specialist help makes sense for a huge or complex release. For one TB file it is slow and costly, and the gap remains: nobody inside owns the decision.'
         },
         {
-          t: 'Pay a law firm on retainer to answer the clinics',
-          kind: 'elsewhere',
-          why: 'Useful for rare, high-stakes legal questions. For everyday clinic questions it is slow and costly, and the clinics learn nothing they can use next time.'
-        },
-        {
-          t: 'Train and back a privacy champion in each clinic',
+          t: 'Fix this file, then set up a review for requests',
           kind: 'best',
-          why: 'You pick one nurse or receptionist per clinic, run monthly calls, and share their good fixes with everyone. Answers come in hours, not weeks. By December two champions are presenting at the staff meeting, and you are known as someone who grows people.'
+          why: 'You generalise the dates, group villages by sub-county, and send a safe file. Then you write a one-page request form, a re-identification check and a sign-off rule, and walk Juma through it. By December four requests have gone through it, and Juma now reviews them with you.'
         }
       ],
-      note: 'Field Note: You can lead before anyone gives you a team. Own a problem end to end, raise the standard, and make the people around you look good.'
+      note: 'Field Note: Removing names is not anonymisation. Dates, places and rare conditions can identify people, so check what someone could link the data to. Good governance gives every recurring decision an owner and a simple process.'
     },
     {
       theme: 'Growth',
-      title: 'The year-end review',
-      scene: 'December. In your year-end review, Dr. Mwangi says, "You have grown a lot this year. What do you want next? I can fund one thing." The county health office has just asked Afya Mtaani to help design a safe way for clinics to share referral data.',
+      title: 'The year-end choice',
+      scene: 'December. In your review, Dr. Mwangi says, "You have grown a lot. I can fund one thing next year." The app team is building an AI symptom checker, and nobody has assessed its privacy risk. Your friend Achieng says, "Do a law degree." Wambui says, "Come lead the AI work with us."',
       ask: 'What do you ask for?',
       best: 'C',
       options: [
         {
           t: 'Enrol in three privacy certifications next quarter',
           kind: 'mistake',
-          why: 'Certificates look good on a CV, which is why they are tempting. But courses give about a tenth of real growth. You finish them with new letters after your name and the same skills.'
+          why: 'Certificates look good on a CV, which is why they are tempting. But courses give about a tenth of real growth. You finish with new letters after your name and no new problems solved.'
         },
         {
-          t: 'Find a mentor who leads privacy at a large hospital',
+          t: 'Find a mentor who leads privacy at a big hospital',
           kind: 'partial',
           why: 'A mentor is part of the 20% that comes from people, and worth doing. On its own it gives you advice but nothing new to practise it on.'
         },
         {
-          t: 'Ask to lead the county referral data sharing work',
+          t: 'Ask to lead the impact assessment for the AI tool',
           kind: 'best',
-          why: 'This is stretch work, the 70%. You will learn data sharing agreements, public sector partners and new risks. You also plan to find a mentor, coach two clinic champions, and write up what you learn for the next meetup.'
+          why: 'This is stretch work, the 70%. You will learn how AI models use health data, how to assess bias and risk, and how to work with engineers. You also find a mentor in AI governance and share what you learn with the clinics. AI risk is one of the fastest-growing paths in this career.'
         },
         {
-          t: 'Ask for a move into the product team for next year',
+          t: 'Start a part-time law degree to go deep on the Act',
           kind: 'elsewhere',
-          why: 'A move can be right if you want a different craft. Here you are building a name in privacy, and the best stretch for that depth is sitting on your desk.'
+          why: 'A law degree suits someone heading for a legal counsel role. Here it takes four years of evenings, while the most valuable learning is sitting on your desk this month.'
         },
         {
-          t: 'Apply for a governance job at a bigger hospital',
+          t: 'Build a network of privacy champions in each clinic',
           kind: 'elsewhere',
-          why: 'Moving on is sometimes the best stretch available. Here a bigger challenge has just arrived at your own door, with a leader ready to back you.'
+          why: 'Champions are a great way to spread good habits, and a fine project later. Right now it stretches you less than the AI work, which nobody else at Afya Mtaani can do.'
         }
       ],
-      note: 'Field Note: Plan your next 90 days. Choose your depth, ask for a stretch project, sit with the business, find a mentor and be one, and share what you learn.'
+      note: 'Field Note: After year one, privacy people often choose a lane: privacy law, data quality and management, or AI risk. Pick the stretch project that builds your lane, find someone a step ahead to learn from, and share what you learn.'
     }
   ]
 };

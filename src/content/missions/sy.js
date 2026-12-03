@@ -1,184 +1,184 @@
-/* Data Storytelling: Maji Safi. One idea from the talk per round: Depth, Context, Influence, Leadership, Growth. */
+/* Data Storytelling: Maji Safi. Five real problems from the first year in this career. */
 export default {
   org: 'Maji Safi',
-  role: 'Analyst',
+  role: 'Junior Insights Analyst (first year)',
   setting: 'a county water company',
-  story: 'You are an analyst at Maji Safi, which supplies water to a county of 900,000 people. Your job is to turn data into decisions people act on, and the company loses 42% of the water it treats. This year is about growing your career here, one choice at a time.',
+  story: 'You have just joined Maji Safi, which supplies water to a county of 900,000 people, as a Junior Insights Analyst. The company loses 42% of the water it treats, and your job is to turn findings into decisions people act on. This year you will meet the problems this job exists to solve.',
   rounds: [
     {
       theme: 'Depth',
-      title: 'The AI that makes slides',
-      scene: 'January. Maji Safi rolls out an AI tool that drafts the monthly report, charts and all, in four minutes. It used to take you two days. Your manager Wanjiru grins: "So, what will you be known for now?" You have KSh 50,000 for learning this year.',
+      title: 'One honest chart',
+      scene: 'February. The board wants one chart on water loss: 42% of treated water is never paid for. An AI tool drafts twelve charts in a minute, including a 3D pie and a bar chart whose axis starts at 35%. Wanjiru, your manager, says: "One chart. They must see which zones lose most."',
       ask: 'What do you do?',
       best: 'A',
       options: [
         {
-          t: 'Go deep on data stories, and check every AI chart',
+          t: 'Build one sorted bar chart by zone, axis at zero',
           kind: 'best',
-          why: 'You use the tool for first drafts and spend the saved days on what it cannot do. In March you catch an AI chart that starts its axis at 38%, making a small rise look like a crisis. Wanjiru starts sending the hard reports to you.'
+          why: 'You let the AI drafts show you options, then build your own: eight zones sorted from worst to best, a line at the 42% average, Zones 3 and 6 in colour and the rest in grey. Wanjiru reads it in five seconds. Honest scales and one highlight are the core craft of this job.'
         },
         {
-          t: 'Collect certificates in each new AI tool you can',
-          kind: 'mistake',
-          why: 'By June you have four certificates, and two of the tools have changed their menus. It feels like keeping up. Tools move faster than courses, so the knowledge fades before you use it.'
-        },
-        {
-          t: 'Retake basic statistics and set the AI tool aside',
+          t: 'Fix the AI bar chart\'s axis to zero, and send it',
           kind: 'partial',
-          why: 'Your fundamentals get stronger, and they will outlast any tool. But colleagues using the AI finish drafts in hours while you take days. Use it as a partner and keep your judgement for the checking.'
+          why: 'The chart is now honest, which matters most. But the zones sit in alphabetical order, all in one colour, so the board has to hunt for the worst two. Honest is the floor; clear is the job.'
         },
         {
-          t: 'Switch to learning data pipelines and engineering',
-          kind: 'elsewhere',
-          why: 'A fine path for someone who loves building systems. You love explaining what the numbers mean, and you would start from zero in a craft you are not drawn to.'
+          t: 'Send the 3D pie chart, since it looks the most modern',
+          kind: 'mistake',
+          why: 'It looks striking on the slide. But the 3D tilt makes the front slices look bigger, and nobody can compare eight wedges by eye. Polish is tempting when you are new; accuracy is what builds trust.'
         },
         {
-          t: 'Sign up for a general management diploma this year',
+          t: 'Build an interactive dashboard with zone filters',
           kind: 'elsewhere',
-          why: 'Useful one day, if you choose to lead people. Right now it spreads your budget thin and does nothing for the craft you want to be known for.'
+          why: 'Great for the operations team, who explore the data every week. The board has five minutes and one question, and a dashboard hands them the work of finding the answer.'
+        },
+        {
+          t: 'Share a full table of monthly losses for each zone',
+          kind: 'elsewhere',
+          why: 'Tables are right when people need to look up exact figures. Here the board needs to see a pattern at a glance, and 96 numbers hide it.'
         }
       ],
-      note: 'Field Note: Pick one craft and go deep. Let AI do the first draft, then check its work, because your judgement is the part people pay for.'
+      note: 'Field Note: Storytellers learn early that the chart type, the sort order and an axis that starts at zero do most of the work. Let AI draft options, then check every scale before anything reaches the room.'
     },
     {
       theme: 'Context',
-      title: 'The Zone 6 dashboard',
-      scene: 'March. Mr Kamau, the commercial director, stops at your desk. "I need a dashboard of billing complaints in Zone 6. Just the numbers, by Friday." The complaints table has 11,000 rows. Otieno, a meter reader, mentions that half the meters in Kayole estate have not turned in months.',
+      title: 'Story or statistic',
+      scene: 'March. You are drafting the board paper on water loss. Mrs Achieng in finance wants to open with Mama Njeri from Kayole, billed KSh 14,000 for water she never got. Otieno in engineering wants the zone statistics. The board chair\'s email says only: "Help us decide where the repair money goes."',
       ask: 'What do you do?',
       best: 'B',
       options: [
         {
-          t: 'Build the dashboard from the billing data by Friday',
+          t: 'Open with Mama Njeri\'s story, since stories stick',
           kind: 'mistake',
-          why: 'It is ready on Thursday, with twelve charts. Mr Kamau glances at it and asks, "So what should I do?" Delivering exactly what was asked feels professional, and it misses why he asked.'
+          why: 'The room goes quiet, and two members promise to fix her bill. Then the meeting ends with no repair plan. A good story is tempting, but one case cannot tell the board where to spend.'
         },
         {
-          t: 'Ask what he will decide, then ride with Otieno',
+          t: 'Ask what the board must decide, then pick evidence',
           kind: 'best',
-          why: 'Mr Kamau wants to know whether to hire more care staff. On Otieno\'s route you see the stuck meters for yourself. Most complaints are estimated bills, so the real fix is meters, not staff. That saves a wrong hire.'
+          why: 'The chair tells you: they are choosing between new meters and pipe repairs. So you lead with the statistic that compares the two, and use Mama Njeri as a short example of the cost to customers. The evidence now serves the decision.'
         },
         {
-          t: 'Ask Mr Kamau which decision the dashboard will drive',
+          t: 'Use Mama Njeri\'s story beside the zone statistics',
           kind: 'partial',
-          why: 'A good question, and now you know what matters to him. But from your desk the complaints look like slow service. Without seeing the meters, you miss the real cause.'
+          why: 'Pairing a face with a number is a strong habit. But without knowing the decision, you pick statistics on complaints when the board is weighing meters against pipes.'
         },
         {
-          t: 'Run a customer survey across all eight zones first',
+          t: 'Lead with full statistics for all eight zones',
           kind: 'elsewhere',
-          why: 'Surveys help when you know nothing about customers. Here you already have 11,000 complaints, and a survey would take six weeks to tell you less.'
+          why: 'Right for an engineering review that wants every figure. The board wants a choice made clear, and a page of zone figures leaves them to find it.'
         },
         {
-          t: 'Ask the AI tool to summarise every complaint text',
+          t: 'Run a customer survey to collect more stories first',
           kind: 'elsewhere',
-          why: 'A quick summary is a fair first step on a big pile of text. But it tells you what people wrote, not what Mr Kamau needs to decide or what is broken on the ground.'
+          why: 'Useful when you know little about customers. You already have 11,000 complaints on file, and the board meets in three weeks.'
         }
       ],
-      note: 'Field Note: Before you touch the data, ask who will use the work and what decision it will change. Then go and see the customer side for yourself.'
+      note: 'Field Note: Before choosing an anecdote or a statistic, find out what decision the audience faces. Then use the number to decide and the story to make it felt.'
     },
     {
       theme: 'Influence',
-      title: 'Ten minutes on Monday',
-      scene: 'May. Your finding: stuck meters mean 30% of Zone 6 bills are estimates, and those customers pay two months late. You have ten minutes with the management team. Mrs Achieng, head of finance, warns you: "Tell us what it means for revenue, or we will lose interest."',
+      title: 'The ask to the board',
+      scene: 'May. The county board gives you five minutes. Your finding: Zones 3 and 6 lose KSh 80 million a year through leaks and stuck meters. Fixing them costs KSh 45 million, and the work must finish before the long rains. Wanjiru warns: "They read nothing beforehand. Your first sentence is all they keep."',
       ask: 'What do you do?',
       best: 'E',
       options: [
         {
-          t: 'Walk through your method first so they trust it',
+          t: 'Open with your method so they trust the numbers',
           kind: 'mistake',
-          why: 'Six minutes in, you are still on data cleaning, and Mrs Achieng is reading email. Showing your method feels honest. It belongs after the answer, for those who ask.'
+          why: 'Three minutes in, you are still explaining meter readings, and one member is on his phone. Showing your method feels honest. It belongs after the answer, for whoever asks.'
         },
         {
-          t: 'Lead with the finding, then show all eight charts',
+          t: 'Open with the KSh 80m loss, then take questions',
           kind: 'partial',
-          why: 'The opening lands well. Then eight charts, each needing a paragraph, bury the message, and the meeting ends without a decision. One chart, one message.'
+          why: 'The opening grabs the room. But you never say what you want, so the board agrees it is serious and moves to the next item. A finding without an ask rarely gets funded.'
         },
         {
-          t: 'Send the full report ahead for them to read first',
+          t: 'Send the full report and use the slot for Q&A',
           kind: 'elsewhere',
-          why: 'Pre-reading works for a board that reads. This team arrives with phones and full diaries, and half of them open it during your slot.'
+          why: 'This works for a board that reads its papers. Wanjiru has told you this one does not, and half of them open the report during your slot.'
         },
         {
-          t: 'Run a workshop where managers explore the data',
+          t: 'Present three options and let the board choose',
           kind: 'elsewhere',
-          why: 'Workshops build buy-in when the question is still open. Your answer is clear, and a workshop turns ten minutes of decision into an afternoon of discussion.'
+          why: 'Options are right when the answer is still open. Your analysis already points to one fix, and three options turn a decision into a debate.'
         },
         {
-          t: 'Open with lost revenue and the fix, on one chart',
+          t: 'Open with the loss, then ask KSh 45m by March',
           kind: 'best',
-          why: 'Your first line: "Stuck meters cost us KSh 9 million a year in late payments. Replacing 3,000 of them costs KSh 6 million." One bar chart. Mrs Achieng asks how fast it pays back, and the team approves it.'
+          why: 'Your first line: "We lose KSh 80 million a year in Zones 3 and 6. With KSh 45 million by March, before the long rains, we can stop most of it." One chart. A member asks about payback, and the board approves it.'
         }
       ],
-      note: 'Field Note: Say what you found and what you would do in the first minute, in the language of the room: customers, revenue, risk. The method can wait.'
+      note: 'Field Note: Lead with the answer in the language of the room, money, customers and risk, then make a clear ask: how much, for what, by when.'
     },
     {
       theme: 'Leadership',
-      title: 'Nobody owns it',
-      scene: 'August. The meter project was approved, but nothing has moved. Operations thinks finance owns it. Kamau, a new analyst, keeps rebuilding your old reports from scratch. Wanjiru sighs: "Everyone agreed, and nobody is doing it. Someone has to pick this up."',
+      title: 'Whose number is right',
+      scene: 'July. At the board, Councillor Mutua holds up the finance report. "Finance says 39% loss. You say 42%. Which is it?" Back at the office you find three teams calculate water loss three different ways, and nobody owns the definition. Wanjiru shrugs: "It has always been like this."',
       ask: 'What do you do?',
       best: 'C',
       options: [
         {
-          t: 'Ask Wanjiru for a team before taking the project on',
+          t: 'Defend your 42% figure, since your method is sound',
           kind: 'mistake',
-          why: 'Wanjiru says a team is not in the budget. The project waits another quarter. Waiting for a title feels sensible, and it means nobody leads.'
+          why: 'You may be right, but now it is your number against finance, and the councillor trusts neither. Defending your work is tempting; the real problem is that nobody agreed what is being measured.'
         },
         {
-          t: 'Hand the follow-up to the operations team to run',
-          kind: 'elsewhere',
-          why: 'Handing over makes sense once someone clearly owns it. Here ownership is the problem, and operations files it under "pending" again.'
-        },
-        {
-          t: 'Own the fix to the end, and document it with Kamau',
-          kind: 'best',
-          why: 'You chase operations and finance until the first 500 meters go in. You write up the analysis so Kamau can rerun it, and he presents the October update. Wanjiru notices both.'
-        },
-        {
-          t: 'Own the meter project yourself, and keep it quiet',
+          t: 'Send Councillor Mutua a note explaining the gap',
           kind: 'partial',
-          why: 'The meters get installed, which is the main thing. But your notes live in your head, Kamau keeps rebuilding reports, and the work stops when you go on leave.'
+          why: 'He is satisfied this time. But next quarter the reports disagree again, because the cause is still there. A good answer to one question is not the same as fixing the system.'
         },
         {
-          t: 'Apply for the open billing supervisor job instead',
+          t: 'Agree one shared loss definition and write it up',
+          kind: 'best',
+          why: 'You sit with Mrs Achieng and Otieno, agree one definition, and write a one-page data dictionary that every report cites. You add a check before each board pack. By October all three reports say the same number.'
+        },
+        {
+          t: 'Request a new data warehouse to fix it for good',
           kind: 'elsewhere',
-          why: 'A good move if you want to manage people, chosen on purpose. Applying to escape a stuck project is drifting into a different job.'
+          why: 'A single source of truth helps a larger company. Here it is a year-long project, and the teams would still disagree on the formula inside it.'
+        },
+        {
+          t: 'Escalate it to the managing director to decide',
+          kind: 'elsewhere',
+          why: 'Escalation is right when teams cannot agree. Nobody has even tried yet, and the director sends it straight back to you.'
         }
       ],
-      note: 'Field Note: You can lead before you have a team. Own a problem end to end, leave clear notes, and help someone newer look good.'
+      note: 'Field Note: Trust in a story depends on the numbers matching everywhere. Analysts who own the definitions, document them and check them before each report become the ones leaders rely on.'
     },
     {
       theme: 'Growth',
-      title: 'The year-end review',
-      scene: 'December. Zone 6 losses are down from 61% to 48%. In your review, Wanjiru offers KSh 120,000 for your learning next year. She adds: "The county wants help with a drought dashboard for the assembly. It is a stretch. Interested?"',
+      title: 'Year one, next step',
+      scene: 'December. Losses in Zones 3 and 6 are down from 61% to 49%. In your review, Wanjiru offers three paths: a course in visual design, a seat in the strategy team\'s planning meetings, or presenting the 2027 water plan to the county assembly. "The assembly one is a stretch," she says.',
       ask: 'What do you do?',
       best: 'D',
       options: [
         {
-          t: 'Spend it all on a data science certificate course',
+          t: 'Book the visual design course and polish your charts',
           kind: 'mistake',
-          why: 'A certificate feels like proof of growth, and it is the easiest plan to explain. But courses give about 10% of growth. You turn down the drought work to make time for it.'
+          why: 'Your charts get prettier, and the certificate is easy to show. But courses give only a small share of growth, and you pass up the room where your skills would be tested.'
         },
         {
-          t: 'Find a mentor and join the monthly data meetup',
+          t: 'Join the strategy meetings and learn by listening',
           kind: 'partial',
-          why: 'People make up about 20% of growth, and your mentor helps a lot. But you said no to the stretch project, where most growth happens.'
+          why: 'You learn how leaders frame decisions, which is valuable. But you only watch. Most growth comes from doing something hard, with people helping you.'
         },
         {
-          t: 'Save the budget and focus on the day job for now',
+          t: 'Move to the data engineering team next year',
           kind: 'elsewhere',
-          why: 'Sensible in a hard year at home. This year you have the energy and the offer, and the chance goes to someone else.'
+          why: 'A good path for someone who loves building pipelines. Your strength is making numbers move people, and you would start again from zero.'
         },
         {
-          t: 'Say yes to the drought work, and find a mentor',
+          t: 'Take the assembly presentation, with a mentor',
           kind: 'best',
-          why: 'The dashboard stretches you, and your mentor reviews each draft. You present it to the county assembly in June, then share what you learned at the meetup. Next year Kamau asks you to mentor him.'
+          why: 'Mrs Achieng mentors you and you rehearse with Otieno. You present in June, field hard questions from members, and the plan is adopted. Next year Wanjiru asks you to coach the new analyst.'
         },
         {
-          t: 'Move to the IT team to learn the new systems',
+          t: 'Stay on the monthly reports and master them first',
           kind: 'elsewhere',
-          why: 'A good step if systems were your chosen depth. Yours is storytelling, and you would leave the work you are known for.'
+          why: 'Sensible in a hard year at home. This year you have the energy and the offer, and the stretch goes to someone else.'
         }
       ],
-      note: 'Field Note: Most growth comes from stretch work you say yes to, then from people, then courses. Plan your next 90 days in that order.'
+      note: 'Field Note: Storytellers grow most by presenting to tougher rooms with a mentor beside them, then by learning from people, and least from courses. The usual next steps are senior analyst or a strategy role.'
     }
   ]
 };

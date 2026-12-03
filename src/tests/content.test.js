@@ -48,6 +48,9 @@ describe('event and tracks', () => {
       const t = C.tracks[id];
       ['name', 'blurb', 'oneLine', 'day', 'teaser'].forEach(k => expect(t[k], id + '.' + k).toBeTruthy());
       expect(t.moves, id + ' moves').toHaveLength(3);
+      expect(t.problems, id + ' problems').toHaveLength(3);
+      expect(t.learnFirst, id + ' learn first').toHaveLength(3);
+      expect(t.path.length, id + ' path').toBeGreaterThanOrEqual(3);
       expect(Object.keys(t.stageMoves).sort(), id + ' stage moves').toEqual(['early', 'experienced', 'new', 'senior']);
       expect(M[id], id + ' mission').toBeTruthy();
     });
@@ -90,7 +93,8 @@ describe('roles', () => {
 describe('the five ideas from the talk', () => {
   it('each has a line and what the round helps with', () => {
     expect(C.themes.map(t => t.name)).toEqual(['Depth', 'Context', 'Influence', 'Leadership', 'Growth']);
-    C.themes.forEach(t => { expect(t.line).toBeTruthy(); expect(t.helps).toBeTruthy(); });
+    C.themes.forEach(t => { expect(t.line).toBeTruthy(); expect(t.helps).toBeTruthy(); expect(t.moment).toBeTruthy(); });
+    expect(C.event.habitsIntro).toBeTruthy();
     expect(C.closing).toMatch(/three years/);
   });
 });
@@ -103,6 +107,9 @@ describe('missions', () => {
       ['title', 'scene', 'ask', 'note'].forEach(k => expect(r[k], k).toBeTruthy());
       r.options.forEach(o => expect(Object.keys(C.kinds)).toContain(o.kind));
     });
+  });
+  it('are about the job itself and do not mention the talk', () => {
+    expect(JSON.stringify(M)).not.toMatch(/fireside|keynote|the talk|tonight/i);
   });
   it('the strategy mission is played as a manager, not a coder', () => {
     expect(M.ST.role).toBe('Claims Operations Manager');

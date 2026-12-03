@@ -40,8 +40,12 @@ describe('arrival', () => {
     fake();
     renderAt('/');
     expect(screen.getByText('Nairobi Data Science Community')).toBeTruthy();
+    // three short welcome pages: the goal, what you get with the five habits, then how it works
     expect(screen.getByText(C.event.goal)).toBeTruthy();
+    tap(button('Next'));
     expect(screen.getByText('What you\'ll get out of it')).toBeTruthy();
+    C.themes.forEach(t => expect(screen.getByText(t.name)).toBeTruthy());
+    tap(button('Next'));
     C.event.agenda.forEach(a => expect(screen.getByText(a.title)).toBeTruthy());
     act(() => { fireEvent.change(screen.getByLabelText('First name (optional)'), { target: { value: 'Amina' } }); });
     act(() => { fireEvent.submit(document.getElementById('start')); });
@@ -65,6 +69,10 @@ describe('arrival', () => {
     expect(screen.getByText('Amina, you\'re in')).toBeTruthy();
     expect(screen.getByText('Find the other Data Governance & Privacy people in the room and sit together in a circle.')).toBeTruthy();
     expect(screen.getByText(C.mixTip)).toBeTruthy();
+    // explore the career before the mission
+    expect(screen.getByText('Explore this career')).toBeTruthy();
+    C.tracks.DG.problems.forEach(p => expect(screen.getByText(p)).toBeTruthy());
+    expect(screen.getByText(C.tracks.DG.path[0])).toBeTruthy();
 
     // the full-screen group display shows the track and the years in data
     tap(button('Tap to show my group'));
@@ -87,8 +95,10 @@ describe('arrival', () => {
     expect(screen.getByText(/round 3/)).toBeTruthy();
   });
 
-  it('turns on larger text from the welcome screen', () => {
+  it('skips the welcome pages straight to the start, and turns on larger text there', () => {
     renderAt('/');
+    tap(button('Skip'));
+    expect(button('Find my lane')).toBeTruthy();
     tap(button(/Larger text/));
     expect(document.documentElement.classList.contains('is-big')).toBe(true);
     expect(localStorage.getItem('fyl:big')).toBe('1');
@@ -126,8 +136,8 @@ describe('unlock and briefing', () => {
 
   it('walks through the four briefing cards, including the five ideas', () => {
     renderAt('/mission/brief', player({ withGroup: true, mission: newMission() }));
-    expect(screen.getByText('Five rounds, five ideas from tonight')).toBeTruthy();
-    C.themes.forEach(t => expect(screen.getAllByText(t.name).length).toBeGreaterThan(0));
+    expect(screen.getByText('Your first year in five rounds')).toBeTruthy();
+    C.themes.forEach(t => expect(screen.getAllByText(t.moment).length).toBeGreaterThan(0));
     expect(screen.getByText('Turn your phone around and show your pick.')).toBeTruthy();
     for (let i = 0; i < 3; i++) tap(button('Next'));
     tap(button('Start round 1'));
@@ -231,7 +241,7 @@ describe('debrief', () => {
     expect(screen.getByText('Trusted Advisor')).toBeTruthy();
     expect(screen.getByText('Time taken: 12:00')).toBeTruthy();
     expect(document.querySelectorAll('.rd')).toHaveLength(5);
-    expect(document.querySelector('.rd summary').textContent).toContain('Depth: ' + DG.rounds[0].title);
+    expect(document.querySelector('.rd summary').textContent).toContain('Your first task: ' + DG.rounds[0].title);
     act(() => { fireEvent.click(screen.getByText('Everyone spoke at least once')); });
     expect(saved().checks.spoke).toBe(true);
   });
@@ -279,6 +289,12 @@ describe('debrief', () => {
 });
 
 describe('organizer', () => {
+  it('starts with a QR code for the live app link', () => {
+    renderAt('/organizer');
+    expect(screen.getByLabelText('Public URL of the app').value).toBe('https://datacareers.netlify.app');
+    expect(document.querySelector('.qrbox svg').getAttribute('aria-label')).toBe('QR code for https://datacareers.netlify.app');
+    expect(screen.getByText('https://datacareers.netlify.app/organizer')).toBeTruthy();
+  });
   it('draws a QR code for the address', () => {
     renderAt('/organizer');
     act(() => { fireEvent.change(screen.getByLabelText('Public URL of the app'), { target: { value: 'https://example.github.io/find-your-lane/' } }); });

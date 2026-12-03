@@ -80,6 +80,16 @@ export default function Result() {
 
         <button className="btn btn--soft" type="button" onClick={() => { buzz(); setHoldup(true); }}>Tap to show my group</button>
 
+        <section className="card stack stack--s explore" aria-label={'Explore ' + t.name}>
+          <h2 className="h3">Explore this career</h2>
+          <h3>Problems you'd solve</h3>
+          <ul>{t.problems.map(x => <li key={x}>{x}</li>)}</ul>
+          <h3>What you learn first</h3>
+          <ul>{t.learnFirst.map(x => <li key={x}>{x}</li>)}</ul>
+          <h3>Where it can lead</h3>
+          <div className="path">{t.path.map((x, i) => <span key={x} style={{ display: 'contents' }}>{i > 0 && <i aria-hidden="true">›</i>}<span>{x}</span></span>)}</div>
+        </section>
+
         <section className="card compare" aria-label="How you matched">
           <h2 className="h3">How you matched</h2>
           <div className="compare__row">

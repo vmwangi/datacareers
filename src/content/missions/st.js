@@ -1,14 +1,14 @@
-/* Data Strategy & Management: Bima Bora. One idea from the talk per round: Depth, Context, Influence, Leadership, Growth. */
+/* Data Strategy & Management: Bima Bora. Five real problems from the first year in this career. */
 export default {
   org: 'Bima Bora',
   role: 'Claims Operations Manager',
   setting: 'an insurance company',
-  story: 'You run claims operations at Bima Bora, a Kenyan insurer. You do not write code, but you own the decisions, the budget and the people, and you work every day with a small data team. This year is about leading with data from the business side.',
+  story: 'You have just joined Bima Bora, a Kenyan insurer, as Claims Operations Manager. You do not write code, but you own the decisions, the budget and the people, and your team works every day with a small data team. This year you will meet the problems a manager who leads with data exists to solve.',
   rounds: [
     {
       theme: 'Depth',
       title: 'The confident summary',
-      scene: 'A new AI tool now writes your weekly claims summary in seconds. This week it says medical claims in Kisumu rose 40%, and it sounds very sure. Wanjiru, your deputy, asks, "Shall I forward it to the CEO before lunch?" You have ten minutes before your next meeting.',
+      scene: 'In your first month, an AI tool writes the weekly claims summary in seconds. It says medical claims in Kisumu rose 40%, and it sounds very sure. Wanjiru, your deputy, asks, "Shall I forward it to the CEO before lunch?"',
       ask: 'What do you do?',
       best: 'D',
       options: [
@@ -38,7 +38,7 @@ export default {
           why: 'IT puts it in a queue for three months, and the summaries go back to taking a clerk two days. Pausing a tool makes sense when it touches customer data unsafely, not when it needs a human check.'
         }
       ],
-      note: 'AI now does the routine work fast. Your value is judgement: knowing how a number was made and asking the question that catches the error. That takes basic statistics, not code.'
+      note: 'Managers who lead with data learn to ask three questions of any number: what was counted, over what period, and compared with what. That takes basic statistics, not code, and it is how you use AI tools safely.'
     },
     {
       theme: 'Context',
@@ -73,7 +73,7 @@ export default {
           why: 'The consultant produces a fine process map in six weeks, after the deadline. Outside help suits a big redesign. This needs your own team and what you already know from the floor.'
         }
       ],
-      note: 'The best data requests start with the decision, the user and the cost of a mistake. Time spent with customers and front-line staff is what makes your questions sharp.'
+      note: 'Strong data requests start with the decision, who will use the answer and what a wrong call costs. Time on the floor with customers and front-line staff is what makes those questions sharp.'
     },
     {
       theme: 'Influence',
@@ -108,11 +108,11 @@ export default {
           why: 'Felix answers every technical question well, but nobody asks him for a decision. Letting the analyst present suits a technical review. Here the committee needs a business owner asking for a yes.'
         }
       ],
-      note: 'An insight only counts when someone acts on it. Lead with what you found and what you would do, in the room\'s language: customers, money and risk.'
+      note: 'In management, an analysis only counts when someone acts on it. Lead with the finding and the decision you want, in the room\'s language: customers, money and risk.'
     },
     {
       theme: 'Leadership',
-      title: 'Credit at the town hall',
+      title: 'Credit and the stalled rollout',
       scene: 'Photo claims go live, and settlement times fall. At the town hall, the CEO, Mr Kamau, says, "Great work from claims on this." Felix, who found the pattern, sits in the third row. Two county offices have still not started using photo claims.',
       ask: 'What do you do?',
       best: 'B',
@@ -143,12 +143,12 @@ export default {
           why: 'The hire takes two months and costs a salary you did not budget for. A project manager suits a large, long programme. This was a small push someone close to the work could lead.'
         }
       ],
-      note: 'Leading is not about your title. When you manage, success becomes how much your people grow. Give credit in public and give real ownership with it.'
+      note: 'Data projects often stall in the gap nobody owns, such as rollout and adoption. Good managers name an owner, credit the people who did the work in public and give them real responsibility with it.'
     },
     {
       theme: 'Growth',
       title: 'Felix\'s next step',
-      scene: 'At year end, Felix asks to attend a KSh 250,000 analytics certification course in Nairobi. He tells you, "I want to grow into a lead role." Next year you also need someone to study fraud in medical claims, a problem nobody has owned yet.',
+      scene: 'At the end of your first year, Felix asks to attend a KSh 250,000 analytics certification course in Nairobi. He tells you, "I want to grow into a lead role." Next year you also need someone to study fraud in medical claims, a problem nobody has owned yet.',
       ask: 'How do you help him grow?',
       best: 'E',
       options: [
@@ -173,12 +173,12 @@ export default {
           why: 'Felix hears "not now" and starts looking elsewhere. Waiting makes sense when money is truly short. Here the best options cost very little.'
         },
         {
-          t: 'Give him the fraud project and a mentor to guide',
+          t: 'Give him the fraud project with a mentor\'s help',
           kind: 'best',
           why: 'Felix owns the medical fraud project, with a senior analyst as his mentor and a short course only for the gaps he finds. By June he presents his own results to the committee. You do the same for yourself and join a peer group of claims leaders.'
         }
       ],
-      note: 'Most growth comes from stretch work you say yes to, then from people around you, and only a little from courses. Plan your team\'s growth, and your own, in that order.'
+      note: 'In data management, growth comes mostly from stretch work, then from the people around you, and only a little from courses (roughly 70/20/10). Plan your team\'s growth, and your own, in that order.'
     }
   ]
 };

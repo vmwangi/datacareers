@@ -44,6 +44,8 @@ export default function Groups() {
                 <span className="group__line">{t.oneLine}</span>
                 <span className="group__more"><span className="group__detail">
                   <span><b>Day to day</b>{t.day}</span>
+                  <span><b>Problems you'd solve</b>{t.problems.join('. ')}.</span>
+                  <span><b>Where it can lead</b>{t.path.join(' › ')}</span>
                   <span><b>Tonight</b>{t.teaser.replace(/^Mission: (.)/, (x, ch) => ch.toUpperCase())}</span>
                 </span></span>
               </button>

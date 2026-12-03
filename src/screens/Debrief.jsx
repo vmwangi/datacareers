@@ -116,7 +116,7 @@ export default function Debrief() {
               const sub = first ? 'Best answer on the first try' : 'Took ' + tr.length + ' tries: ' + tr.join(', then ');
               return (
                 <details className="rd" key={i}>
-                  <summary dangerouslySetInnerHTML={{ __html: '<span class="rd__n' + (first ? '' : ' is-miss') + '">' + (i + 1) + '</span><span>' + (rd.theme ? esc(rd.theme) + ': ' : '') + esc(rd.title) + '<small>' + esc(sub) + '</small></span>' + ART.icons.chevron }} />
+                  <summary dangerouslySetInnerHTML={{ __html: '<span class="rd__n' + (first ? '' : ' is-miss') + '">' + (i + 1) + '</span><span>' + (C.themes.find(x => x.name === rd.theme) ? esc(C.themes.find(x => x.name === rd.theme).moment) + ': ' : '') + esc(rd.title) + '<small>' + esc(sub) + '</small></span>' + ART.icons.chevron }} />
                   <div className="rd__body">
                     <p className="rd__q">{rd.ask}</p>
                     {rd.options.map((o, j) => {

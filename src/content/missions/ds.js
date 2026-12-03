@@ -1,84 +1,84 @@
-/* Data Science & ML: Haraka Credit. One idea from the talk per round: Depth, Context, Influence, Leadership, Growth. */
+/* Data Science & ML: Haraka Credit. Five real problems from the first year in this career. */
 export default {
   org: 'Haraka Credit',
-  role: 'Data Scientist',
+  role: 'Junior Data Scientist (first year)',
   setting: 'a mobile lender',
-  story: 'You are a data scientist at Haraka Credit, a mobile lender. Customers borrow between KSh 500 and KSh 50,000 through the app and repay through M-Pesa within 30 days. This year is about growing your career here, one decision at a time.',
+  story: 'You have just joined Haraka Credit, a mobile lender, as a junior data scientist. Customers borrow between KSh 500 and KSh 50,000 in the app and repay through M-Pesa within 30 days. This year you will meet the problems this job exists to solve: predicting who repays, and getting the business to trust and use those predictions.',
   rounds: [
     {
       theme: 'Depth',
-      title: 'The AI draft',
-      scene: 'Otieno, your manager, wants a repayment analysis by Friday. An AI assistant cleans the M-Pesa data and drafts the SQL in ten minutes. Wanjiru, a fellow data scientist, shrugs: "Why bother with statistics now? The AI does it." A new AutoML course also opens next week.',
+      title: 'The 97% model',
+      scene: 'Your first default model scores 97% accuracy on the test set. An AI assistant helped you pick the features. The top one is collection_sms_sent. Wanjiru, a senior data scientist, raises an eyebrow: "Ninety-seven on loans? Nothing is that good. When does that SMS get sent?"',
       ask: 'What do you do?',
       best: 'A',
       options: [
-        { t: 'Use the AI draft, then check it with stats', kind: 'best', why: 'The draft saves you a day. Your checks find that it averaged repayment across loans of very different sizes, which hid a rise in late payments. You fix it, deliver on Thursday, and post a short write-up of the catch for the team.' },
-        { t: 'Use the AI draft and ask Wanjiru to review it', kind: 'partial', why: 'A second pair of eyes helps, but Wanjiru trusts the AI as much as the draft does. Nobody checks the maths, and the hidden rise in late payments slips through.' },
-        { t: 'Send the AI draft, since the query ran cleanly', kind: 'mistake', why: 'The numbers look tidy and Otieno is happy for a week. Then finance spots that late payments were hidden by the averaging. Code that runs without errors is tempting proof, but it is not the same as correct.' },
-        { t: 'Sign up for the AutoML course before starting', kind: 'elsewhere', why: 'Courses help when a skill is missing. Here the deadline is Friday, and the tool will change again by next year. The statistics you already know are what this job needs.' },
-        { t: 'Redo the whole analysis by hand to be careful', kind: 'elsewhere', why: 'Working by hand makes sense when you cannot see what a tool did. Here it throws away a day the AI saved you. Use the speed, then spend your time on checking.' }
+        { t: 'Drop the features recorded after loan approval', kind: 'best', why: 'You check each feature\'s timestamp against the approval date. The SMS only goes out once a borrower is late, and two other fields leak the same way. Without them the honest score is lower, but it holds up on next month\'s loans. You note the check in the model\'s README for the team.' },
+        { t: 'Remove the SMS flag and retrain the same model', kind: 'partial', why: 'Accuracy drops, which is the right direction. But two other features are also filled in after the loan goes bad, so the model still cheats a little and fails quietly on new borrowers.' },
+        { t: 'Ship the model, since the test set confirms 97%', kind: 'mistake', why: 'The test set came from the same leaky data, so it agrees with itself. In production the SMS flag is empty at approval time and the model collapses. A high score feels like proof, which is why this tempts.' },
+        { t: 'Tune the hyperparameters to push it to 98%', kind: 'elsewhere', why: 'Tuning is useful once the features are honest. Here you would be polishing a model that learns the answer from the future.' },
+        { t: 'Collect six more months of data to confirm it', kind: 'elsewhere', why: 'More data helps when results are noisy. This result is not noisy; it is leaking. Six more months of the same leak would show the same 97%.' }
       ],
-      note: 'Field Note: Tools are what you use, fundamentals are what you know. Let AI do the routine work, and make your judgement the part people come to you for.'
+      note: 'Field Note: When a model looks too good, suspect leakage first. For every feature, ask "would I know this at the moment of the decision?" and check AI-suggested features the same way.'
     },
     {
       theme: 'Context',
-      title: 'Why do they call?',
-      scene: 'Customer care is drowning in calls. Otieno asks you to build a model that predicts which borrowers will call, "so we can get ahead of them." You have six months of call logs ready. Njeri, who leads the care team in the Thika Road office, says, "Come and listen any time."',
+      title: 'Six percent default',
+      scene: 'Otieno, your manager, asks for a model that predicts default, "with accuracy above 90%." Only 6% of borrowers default, so a model that says nobody defaults already scores 94%. Njeri, who runs credit limits, says, "Our worry is new borrowers. A bad KSh 10,000 loan hurts us."',
       ask: 'What do you do first?',
       best: 'D',
       options: [
-        { t: 'Open the call logs and start building features', kind: 'mistake', why: 'You build a decent model in two weeks. It predicts who will call but not why, so care has nothing new to say to them. Starting with the data feels productive, which is why it tempts.' },
-        { t: 'Compare three models to find the best predictor', kind: 'elsewhere', why: 'Comparing models matters once you know the question. Right now you would be tuning a model for a problem nobody has defined.' },
-        { t: 'Ask Otieno which decision the model will change', kind: 'partial', why: 'A good question, and Otieno admits he is not sure. But he sits far from the calls too. The real answer is on the care floor.' },
-        { t: 'Sit in on care calls and ask what drives them', kind: 'best', why: 'In one afternoon with Njeri you hear the same story again and again: M-Pesa repayments that take hours to show in the app. Borrowers call because they fear a late fee. A fix to the payment status cuts calls by a third, with no model needed.' },
-        { t: 'Survey borrowers in the app about their issues', kind: 'elsewhere', why: 'Surveys help when you need numbers from many customers. Few borrowers answer them, and they take weeks. Njeri\'s team hears the answer every day.' }
+        { t: 'Oversample the defaulters to balance the classes', kind: 'elsewhere', why: 'Rebalancing can help a model learn a rare class. But it does not tell you what to optimise or where to set the cut-off, so you would still be guessing.' },
+        { t: 'Aim for the 90% accuracy that Otieno asked for', kind: 'mistake', why: 'You hit 94% on day one by predicting that nobody defaults, and the model is useless. Hitting the stated target feels like doing the job, which is why it tempts.' },
+        { t: 'Switch the metric from accuracy to the F1 score', kind: 'partial', why: 'F1 is better than accuracy for a rare outcome. But it weighs a missed defaulter and a refused good customer equally, and for Haraka they cost very different amounts.' },
+        { t: 'Ask Njeri what decision the score will change', kind: 'best', why: 'Njeri explains the score sets first loan limits. A missed defaulter costs about KSh 10,000; a wrongly refused customer costs about KSh 700 in lost fees. You pick a cut-off by expected cost in shillings, and Otieno agrees it beats any accuracy target.' },
+        { t: 'Build a dashboard of default rates by county', kind: 'elsewhere', why: 'A dashboard is useful for monitoring the book. It does not decide who gets a loan, which is the decision Njeri actually needs help with.' }
       ],
-      note: 'Field Note: Before you open the notebook, ask who will use this, what decision it changes and what a wrong answer costs. An afternoon with customer care can save a month of modelling.'
+      note: 'Field Note: The metric is a business decision. With rare events, accuracy hides everything; ask what each kind of error costs, then choose the metric and threshold to match.'
     },
     {
       theme: 'Influence',
-      title: 'Ten minutes with the CEO',
-      scene: 'Your analysis shows that first-time borrowers who get an SMS reminder two days before the due date repay 9 points more often. You have ten minutes with Achieng, the CEO, on Tuesday. Your draft deck opens with data sources, then fourteen charts and a slide on feature importance.',
-      ask: 'How do you present it?',
+      title: 'Is the model good?',
+      scene: 'Your model flags 1,000 applicants a month as risky. About 400 of them really would default, and it catches 70% of all defaulters. You have five minutes with Achieng, the CEO. She says, "I do not need the maths. Is it good, and should we switch it on?"',
+      ask: 'How do you answer?',
       best: 'C',
       options: [
-        { t: 'Walk through the method first so they trust it', kind: 'mistake', why: 'By minute seven you are still on data sources and Achieng is checking her phone. The meeting ends with "send me the summary." Leading with method feels rigorous, but it buries the answer.' },
-        { t: 'Send the full notebook ahead for them to read', kind: 'elsewhere', why: 'Sharing the notebook suits a technical reviewer. A CEO will not read it before Tuesday, and you lose the chance to ask for a decision.' },
-        { t: 'Open with the finding and the SMS you\'d send', kind: 'best', why: 'Your first slide says: "A reminder two days early lifts first-time repayment by 9 points, about KSh 4 million a quarter. I propose we switch it on next month." One chart backs it up. Achieng approves the pilot before you reach the appendix.' },
-        { t: 'Cut the deck to five charts, keeping the order', kind: 'partial', why: 'Shorter helps, but the answer still arrives at the end. Achieng hears the method first and the money last, and the decision waits for another meeting.' },
-        { t: 'Ask Otieno to present, since he knows the CEO', kind: 'elsewhere', why: 'Having a sponsor present can work when trust is the problem. Here the problem is the deck, and Otieno would be stuck with the same fourteen charts.' }
+        { t: 'Show the confusion matrix and explain each cell', kind: 'mistake', why: 'By the second cell Achieng is lost, and the meeting ends with "send me something." Showing the matrix feels rigorous, which is why it tempts, but it leaves her to do the translation.' },
+        { t: 'Report the AUC of 0.82 and say it beats the old one', kind: 'elsewhere', why: 'AUC is the right number for a model review with other data scientists. To a CEO it is just a number with no shillings attached.' },
+        { t: 'Say what it saves and costs in shillings a month', kind: 'best', why: 'You say: "It stops about KSh 4 million a month in bad loans and turns away 600 good customers, about KSh 400,000 in fees. I recommend we switch it on for new borrowers." Achieng approves a pilot in Mombasa and Kisumu on the spot.' },
+        { t: 'Explain precision and recall with a simple chart', kind: 'partial', why: 'Clearer than the matrix, and Achieng follows it. But she still has to work out what 40% precision means for the business, and the decision waits for another meeting.' },
+        { t: 'Send the model card and offer to take questions', kind: 'elsewhere', why: 'A model card suits a technical or risk review. Achieng asked for a yes or no, and a document will sit unread in her inbox.' }
       ],
-      note: 'Field Note: An insight only counts when someone acts on it. Say what you found and what you would do in the first minute. Model names belong in the appendix.'
+      note: 'Field Note: Precision and recall are both money. Precision is how many flagged people were truly risky; recall is how many risky people you caught. Translate both into shillings won and lost.'
     },
     {
       theme: 'Leadership',
-      title: 'Three kinds of active',
-      scene: 'Six months in, you notice three analysts count an "active customer" three different ways, so the branch reports never agree. Nobody owns the problem. Otieno mentions a team lead role might open next year. Brian, a junior analyst, joined last month and says, "I just copy whatever the last report did."',
+      title: 'After school fees',
+      scene: 'In February, Njeri says arrears are climbing among borrowers the model rated safe. January school fees changed how people borrow, and nobody has checked the model since it went live in September. Halima, the ML engineer, says, "I thought data science was watching it." Kamau in data science says, "I thought you were."',
       ask: 'What do you do?',
       best: 'E',
       options: [
-        { t: 'Ask Otieno for a team so you can fix it properly', kind: 'mistake', why: 'Otieno says he will think about it, and the reports keep disagreeing. Waiting for a title before you act is common, but leading the problem does not need one.' },
-        { t: 'Fix your own reports and leave the rest to them', kind: 'elsewhere', why: 'Staying in your lane is fine for small issues. Here your correct number becomes a fourth version, and the confusion grows.' },
-        { t: 'Write one definition and post it in the group', kind: 'partial', why: 'A good start, and two people react with a thumbs up. But nobody changes their queries, and the definition is lost in the chat within a week.' },
-        { t: 'Escalate it to the head of data to settle it', kind: 'elsewhere', why: 'Escalating makes sense when teams truly disagree. Here nobody disagrees; nobody has picked it up. The head of data asks why you did not just fix it.' },
-        { t: 'Own the fix, document it and pair with Brian', kind: 'best', why: 'You agree one definition with the three analysts, write it up, review their changed queries, and work through it with Brian. Every branch report now matches. Brian presents the fix at the team meeting, and people start bringing their questions to you.' }
+        { t: 'Retrain on January data and redeploy this week', kind: 'mistake', why: 'The new model fits January well, then drifts again in March, and nobody notices that either. A quick retrain feels like a fix, which is why it tempts, but it leaves the gap in ownership.' },
+        { t: 'Report the drift to Otieno and wait for a plan', kind: 'elsewhere', why: 'Escalating is right when you lack the access or authority. Here you have both, and Otieno asks why you did not just pick it up.' },
+        { t: 'Write a script that checks drift for this model', kind: 'partial', why: 'A good start, and it confirms the drift. But it runs only on your laptop, covers one model, and nobody else knows it exists.' },
+        { t: 'Raise the score cut-off until the arrears fall', kind: 'elsewhere', why: 'Tightening the cut-off is a fair short-term lever for the credit team. On its own it turns away good customers and hides the drift rather than fixing it.' },
+        { t: 'Add monitoring, write a runbook, train Kamau', kind: 'best', why: 'You add weekly drift and arrears alerts, write a runbook for what to do when they fire, and agree with Halima who owns each step. You retrain with seasonal features and pair with Kamau so he can run it too. Next January, the alert fires early.' }
       ],
-      note: 'Field Note: You can lead before anyone gives you a team. Own a problem end to end, raise the standard, and grow the people around you. Managing people is a different job, worth choosing on purpose.'
+      note: 'Field Note: A model is not done when it ships. Data shifts with seasons like school fees and the long rains, so someone must own monitoring, alerts and retraining, written down.'
     },
     {
       theme: 'Growth',
-      title: 'Next year\'s plan',
-      scene: 'At your year-end review, Otieno offers you the scoring model for Haraka\'s launch in Uganda, which nobody has built before. You also have KSh 60,000 in training budget. Achieng says, "My door is open if you want a mentor." Otieno asks, "So what is your plan for next year?"',
+      title: 'Which way next?',
+      scene: 'At your year-end review, Otieno offers you the lead on Haraka\'s first A/B test of loan limits, which nobody has run before. Halima says you could join ML engineering instead. You have KSh 60,000 in training budget. Wanjiru says, "If you take the experiment, I will mentor you."',
       ask: 'What do you choose?',
       best: 'B',
       options: [
-        { t: 'Spend the budget on three new certificates first', kind: 'mistake', why: 'Certificates look like progress, which is why they tempt. You finish all three by June, but someone else took the Uganda model, and that was the real growth.' },
-        { t: 'Take the Uganda model and ask Achieng to mentor', kind: 'best', why: 'The stretch project teaches you more in six months than any course. Monthly chats with Achieng help you through the hard parts. You also mentor Brian and share what you learn at a Nairobi meetup.' },
-        { t: 'Take the Uganda model and work through it alone', kind: 'partial', why: 'The stretch is right, and you learn a lot. But without a mentor you repeat mistakes Achieng could have warned you about, and you grow more slowly than you could.' },
-        { t: 'Apply for a manager post, since it pays better', kind: 'elsewhere', why: 'Managing is a good path when you choose it for the work itself. Drifting into it for the pay takes you away from the craft you have just started to master.' },
-        { t: 'Stay on the Kenya model and keep polishing it', kind: 'elsewhere', why: 'Polishing is wise when a model is failing. This one works well. Staying put is comfortable, and comfort teaches you little.' }
+        { t: 'Spend the budget on a deep learning certificate', kind: 'mistake', why: 'Certificates look like progress, which is why they tempt. You finish it by June, but someone else ran the experiment, and that was the real growth.' },
+        { t: 'Lead the limit experiment with Wanjiru as mentor', kind: 'best', why: 'Designing the test teaches you sample sizes, guardrail metrics and ethics in six months. Monthly sessions with Wanjiru help you avoid classic traps like stopping early. You also shadow Halima on deployment, so you understand the next step too.' },
+        { t: 'Lead the limit experiment and learn it on your own', kind: 'partial', why: 'The stretch is right and you learn a lot. But you stop the test early when results look good, a mistake Wanjiru would have warned you about.' },
+        { t: 'Move to ML engineering because it pays a bit more', kind: 'elsewhere', why: 'ML engineering is a strong path when you love building systems. Choosing it for the pay alone moves you away from the modelling you have just started to master.' },
+        { t: 'Switch to broad analytics to see more of the firm', kind: 'elsewhere', why: 'Broadening suits someone unsure what they enjoy. You already know you like modelling, and the experiment is a rare chance to go deep.' }
       ],
-      note: 'Field Note: Think 70/20/10. Most growth comes from stretch work you say yes to, then from people, then from courses. For the next 90 days, ask for one stretch project and find one mentor.'
+      note: 'Field Note: After year one, data scientists usually deepen (experiments, forecasting), move toward ML engineering, or broaden into analytics. Think 70/20/10: say yes to stretch work first, find a mentor second, take courses third.'
     }
   ]
 };

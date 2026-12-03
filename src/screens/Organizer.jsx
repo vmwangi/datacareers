@@ -8,7 +8,8 @@ import { AppShell, Html, Icon } from '../components/ui.jsx';
 import { buzz } from '../lib/ui.js';
 import { useApp, useEnter } from '../state/AppContext.jsx';
 
-const UKEY = 'fyl:url';
+/* the attendee link the QR code opens: VITE_SITE_URL in .env (https://datacareers.netlify.app) */
+const APP_URL = (import.meta.env.VITE_SITE_URL || '').replace(/\/$/, '');
 
 function esc(s) {
   return String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
@@ -26,18 +27,12 @@ export default function Organizer() {
   const { go, toast } = useApp();
   const enter = useEnter();
   // a sensible starting value: where the app is being served from right now
-  const [url, setUrl] = useState(() => {
-    let saved = ''; try { saved = localStorage.getItem(UKEY) || ''; } catch (e) { /* ignore */ }
-    const here = /^https?:/.test(location.protocol) ? location.origin + import.meta.env.BASE_URL : '';
-    return saved || here;
-  });
+  // the QR code always starts on the attendee link; it can be changed here for a one-off
+  const [url, setUrl] = useState(() => APP_URL || (/^https?:/.test(location.protocol) ? location.origin + import.meta.env.BASE_URL : ''));
   const [printing, setPrinting] = useState(false);
   const u = url.trim(), ok = valid(u);
 
-  function change(v) {
-    setUrl(v);
-    try { localStorage.setItem(UKEY, v.trim()); } catch (e) { /* ignore */ }
-  }
+  function change(v) { setUrl(v); }
   function copy() {
     const done = () => { buzz(); toast('Copied'); };
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(done, () => toast('Select the link and copy it'));
@@ -70,7 +65,7 @@ export default function Organizer() {
       <main className={'screen screen--nobar ' + enter}>
         <div className="stack stack--s">
           <h1>QR code for the room</h1>
-          <p className="lede">Paste the app's public address. The code redraws as you type.</p>
+          <p className="lede">Attendees scan this code to open the app. It points to the live app link below.</p>
         </div>
 
         <div className="field">
@@ -89,14 +84,16 @@ export default function Organizer() {
 
         <section className="note note--amber">
           <Icon name="lock" />
-          <div><b>Lock the URL before you print.</b>
-            <p className="small">Printed codes cannot be changed. Renaming the repository or adding a custom domain later would break them.</p></div>
+          <div><b>Lock the link before you print.</b>
+            <p className="small">Printed codes cannot be changed. Keep the app at {APP_URL || 'this address'}: moving it to another address later would break them.</p></div>
         </section>
 
         <section className="card stack stack--s">
           <h2 className="h3">Event settings</h2>
           <p className="small muted">Edit these in <b>src/content/content.js</b>.</p>
           <ul className="roles">
+            <li><b>App link (for attendees)</b><span>{APP_URL || url}</span></li>
+            <li><b>This page (for organizers)</b><span>{(APP_URL || '') + '/organizer'}</span></li>
             <li><b>Event name</b><span>{ev.name}</span></li>
             <li><b>Feedback link</b><span>{ev.feedbackUrl || 'Not set yet. The debrief screen hides the link until you add one.'}</span></li>
             <li><b>Tracks</b><span>{C.trackOrder.length} tracks, {C.quiz.length} questions, 5 rounds per mission</span></li>

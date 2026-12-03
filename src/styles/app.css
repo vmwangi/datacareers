@@ -808,3 +808,15 @@ html.is-big { font-size: 112.5%; }
 
 /* front page agenda: when each part happens */
 .steps .agenda__when { display: block; font-size: .8125rem; font-weight: 700; color: var(--accent); margin: 1px 0 2px; }
+
+/* welcome pages */
+.welcome__dots { display: flex; justify-content: center; }
+
+/* explore this career (your group, all groups) */
+.explore h3 { font-size: .9375rem; margin-top: 4px; }
+.explore ul { display: flex; flex-direction: column; gap: 6px; }
+.explore li { position: relative; padding-left: 18px; font-size: .9375rem; }
+.explore li::before { content: ''; position: absolute; left: 2px; top: .6em; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+.path { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.path span { padding: 4px 10px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); font-size: .8125rem; font-weight: 700; }
+.path i { font-style: normal; color: var(--muted); font-weight: 700; }

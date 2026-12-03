@@ -10,16 +10,17 @@ const CONTENT = {
     feedbackUrl: '',           // paste a form link to show it on the debrief screen
 
     /* the front page: what the activity is for, what people get, and how the evening runs */
-    goal: 'Leave tonight knowing where you fit in data, and one clear step to grow your career.',
+    goal: 'Explore what data careers are really like, find where you fit, and leave with one clear step to grow.',
     outcomes: [
-      'Find the data career track that fits you best, and the one closest to it.',
-      'Practise the five ideas from tonight\'s talk (depth, context, influence, leadership and growth) as decisions in a Kenyan workplace story.',
+      'See the real problems each data career solves, and what people learn first on that path.',
+      'Find the track that fits you best, then play through a first year in that job with others who chose it.',
       'Take away a card with your one move for the next 90 days, tailored to your experience.'
     ],
+    habitsIntro: 'Every decision in the activity builds one of five habits that keep a data career growing:',
     agenda: [
       { title: 'Find your lane', when: 'Now, about 2 minutes', text: 'One question about your experience, then 4 quick questions about the work you enjoy.' },
       { title: 'Meet your circle', when: 'Straight after', text: 'Sit with the others on your track, with a mix of experience.' },
-      { title: 'Play the mission', when: 'After the panel and keynote, about 15 minutes', text: 'Five rounds, one decision each. Pick, show, debate, then lock your answer as a group.' },
+      { title: 'Play the mission', when: 'After the panel and keynote, about 15 minutes', text: 'Five real problems from a first year in your track\'s job. Pick, show, debate, then lock your answer as a group.' },
       { title: 'Take your card', when: 'At the end', text: 'See every answer explained and pick the one move you will start this week.' }
     ]
   },
@@ -33,6 +34,9 @@ const CONTENT = {
       oneLine: 'Building the reports and dashboards a business runs on',
       day: 'Agreeing what "sales" means with finance, building the Monday report, and finding out why nobody opened last week\'s dashboard.',
       teaser: 'Mission: grow your career as BI Analyst at Jirani Mart, a 38-branch supermarket chain.',
+      problems: ['Sales figures that differ between finance and the branches', 'Managers who need answers on a phone with weak signal', 'Dashboards that get built but never opened'],
+      learnFirst: ['Write a clear definition for every number before you chart it', 'SQL and data modelling outlast any one dashboard tool', 'Talk to the people who will use a report before you build it'],
+      path: ['Junior BI Analyst', 'BI Analyst', 'Senior BI or Analytics Engineer', 'Head of BI'],
       stageMoves: {
         new: 'Build one dashboard from a public Kenyan data set that answers a real question, and add it to your portfolio.',
         early: 'Ask to own one recurring report end to end, from the definitions to the people who use it.',
@@ -51,6 +55,9 @@ const CONTENT = {
       oneLine: 'Predicting, modelling and experimenting',
       day: 'Defining what a model should predict, checking results that look too good, and explaining an error rate in shillings.',
       teaser: 'Mission: grow your career as a Data Scientist at Haraka Credit, a mobile lender.',
+      problems: ['Predicting which borrowers will repay a loan', 'Models that look too good to be true', 'Results that drift when customer behaviour changes'],
+      learnFirst: ['Statistics and clear problem framing come before fancy models', 'Check every result for leakage and bias', 'Explain model errors in shillings, not just accuracy'],
+      path: ['Junior Data Scientist', 'Data Scientist', 'Senior Data Scientist or ML Engineer', 'Lead Data Scientist'],
       stageMoves: {
         new: 'Take one model from raw data to a short write-up, including how you checked it was not too good to be true.',
         early: 'Ask to own a model that changes a real decision, and write down how you tested it.',
@@ -69,6 +76,9 @@ const CONTENT = {
       oneLine: 'Finding out why something happened',
       day: 'Pinning down definitions, comparing like with like, and turning three weeks of analysis into one sentence.',
       teaser: 'Mission: grow your career as an Analyst at Pikipiki Express, a boda delivery startup.',
+      problems: ['Finding out why deliveries or sales dropped', 'Comparing two periods or groups fairly', 'Turning weeks of analysis into one recommendation'],
+      learnFirst: ['Agree the definition before you count anything', 'Compare like with like before you conclude', 'Lead with the answer, then the method'],
+      path: ['Junior Data Analyst', 'Data Analyst', 'Senior Analyst', 'Analytics Manager'],
       stageMoves: {
         new: 'Answer one question about Kenya with public data, and write the answer in one line before any chart.',
         early: 'Join a customer call or a field visit before you start your next analysis.',
@@ -87,6 +97,9 @@ const CONTENT = {
       oneLine: 'Building reliable pipelines and trustworthy data',
       day: 'Matching records across systems, building pipelines that run every night, and catching the job that failed quietly.',
       teaser: 'Mission: grow your career as a Data Engineer at Umoja SACCO, as 14 branches become one.',
+      problems: ['The same customer stored three different ways', 'Nightly jobs that fail without anyone noticing', 'Two systems that disagree on the same balance'],
+      learnFirst: ['Data modelling and good keys save months later', 'Add checks so failures are loud, not silent', 'Document pipelines so others can run them'],
+      path: ['Junior Data Engineer', 'Data Engineer', 'Senior Data Engineer', 'Data Platform Lead'],
       stageMoves: {
         new: 'Build a small pipeline that loads a public data set every day, with a check that catches a failed run.',
         early: 'Document one pipeline so someone new could run it without asking you.',
@@ -105,6 +118,9 @@ const CONTENT = {
       oneLine: 'For managers and non-technical stakeholders who lead with data',
       day: 'Deciding which data project gets the budget, growing the people on your team, and asking how a number was worked out before trusting it.',
       teaser: 'Mission: lead with data as Claims Operations Manager at Bima Bora insurance.',
+      problems: ['Choosing which data project gets the budget', 'Getting real value from a data team without writing code', 'Showing the board what data work is worth'],
+      learnFirst: ['Ask how a number was produced before you trust it', 'Start every request with the decision it should change', 'Your team grows when you give them real ownership'],
+      path: ['Team lead who uses data', 'Operations or Product Manager', 'Head of a business unit', 'Chief Data Officer or COO'],
       stageMoves: {
         new: 'Interview one manager about a decision they make with poor information, and note what data would help.',
         early: 'Learn how one number on your weekly report is produced, from the source to the slide.',
@@ -123,6 +139,9 @@ const CONTENT = {
       oneLine: 'Turning findings into decisions people act on',
       day: 'Choosing the one chart that makes the point, opening with the finding, and closing with a clear ask.',
       teaser: 'Mission: grow your career telling the data story at Maji Safi, a county water company.',
+      problems: ['A strong finding that nobody acts on', 'A chart that needs a paragraph to explain it', 'A board that doubts your numbers'],
+      learnFirst: ['Open with the answer and the ask', 'One chart, one message', 'Pair every number with a real story'],
+      path: ['Junior Insights Analyst', 'Insights Analyst', 'Senior Insights Lead', 'Head of Insights'],
       stageMoves: {
         new: 'Turn one public Kenyan data set into a one-page story with a single chart and a clear ask.',
         early: 'Rewrite the title of every chart in your next report so each one states the finding.',
@@ -141,6 +160,9 @@ const CONTENT = {
       oneLine: 'Keeping personal data safe, lawful and trusted',
       day: 'Mapping where personal data lives, answering "can we use this?", and leading the response when something goes wrong.',
       teaser: 'Mission: grow your career protecting patient data at Afya Mtaani, a network of 60 clinics.',
+      problems: ['Personal data scattered across systems and WhatsApp', 'Teams that want to use data for a new purpose', 'A data breach with the regulator\'s clock ticking'],
+      learnFirst: ['Map the data you hold before writing any rule', 'Know the Data Protection Act and the ODPC guidance', 'Say "yes, if" rather than just "no"'],
+      path: ['Privacy or Governance Analyst', 'Data Protection Officer', 'Data Governance Lead', 'Chief Privacy Officer'],
       stageMoves: {
         new: 'Read the ODPC guidance notes and list five rules of the Data Protection Act in plain words.',
         early: 'Shadow one frontline team for an hour before you write or review any data rule.',
@@ -226,13 +248,14 @@ const CONTENT = {
     }
   ],
 
-  /* ---- The five ideas from the talk: one per mission round, in this order ---- */
+  /* ---- The five habits, one per mission round, in this order. Each round is a moment
+     in the first year of the job (moment), and its best answer builds one habit. ---- */
   themes: [
-    { name: 'Depth', line: 'Go deep in one thing and stay curious about the rest.', helps: 'decide what to get really good at, and use AI to go faster without losing your judgement.' },
-    { name: 'Context', line: 'Know the business as well as you know the data.', helps: 'connect your work to the people who use it and the decision it is meant to change.' },
-    { name: 'Influence', line: 'An insight only counts when someone acts on it.', helps: 'get people to understand your findings, trust them and act on them.' },
-    { name: 'Leadership', line: 'You can lead long before anyone gives you a team.', helps: 'lead a problem from start to finish and grow the people around you, with or without a title.' },
-    { name: 'Growth', line: 'Most of your growth comes from the work you say yes to.', helps: 'plan your next step: stretch work first, then people, then courses.' }
+    { name: 'Depth', moment: 'Your first task', line: 'Go deep in one thing and stay curious about the rest.', helps: 'see the core craft of this job, and how to use AI and tools without losing your judgement.' },
+    { name: 'Context', moment: 'The real problem', line: 'Know the business as well as you know the data.', helps: 'see the business problem this job exists to solve, and the decision behind a request.' },
+    { name: 'Influence', moment: 'Sharing what you found', line: 'An insight only counts when someone acts on it.', helps: 'see how work in this career gets understood, trusted and used.' },
+    { name: 'Leadership', moment: 'Owning the work', line: 'You can lead long before anyone gives you a team.', helps: 'see what owning a problem looks like in this job, with or without a title.' },
+    { name: 'Growth', moment: 'Growing in the role', line: 'Most of your growth comes from the work you say yes to.', helps: 'see where this career can lead, and how people grow in it.' }
   ],
   closing: 'Whatever your job looks like in three years, you get to shape it. Pick one thing from tonight and start this week.',
 

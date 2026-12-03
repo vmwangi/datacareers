@@ -168,7 +168,7 @@ export default function Round() {
       <div className="stack stack--s"><h3 className="small muted">Roles this round</h3><Roles round={m.round} /></div>
       <Hint icon="mic"><b>Reader</b> ({roles.reader}): read this screen aloud to your group.</Hint>
       <Html as="figure" className="scene fadein" html={ART.scene(state.track)} />
-      {theme && <div className="stack stack--s fadein"><div><span className="tag">{theme.name}</span></div><p className="hint" style={{ marginTop: 0 }}><span>{theme.line}</span></p><p className="small muted">This round helps you {theme.helps}</p></div>}
+      {theme && <div className="stack stack--s fadein"><div><span className="tag">{theme.moment}</span></div><p className="small muted">This round helps you {theme.helps}</p><p className="hint" style={{ marginTop: 0 }}><span>Habit: {theme.name}. {theme.line}</span></p></div>}
       <div className="stack stack--s fadein"><h1 style={{ fontSize: '1.5rem' }}>{rd.title}</h1><p className="scenetext">{rd.scene}</p></div>
       <h2 className="fadein">{rd.ask}</h2>
     </>;
@@ -276,7 +276,7 @@ export default function Round() {
         <div className="row row--between">
           <div>
             <span className="roundbar__org">{ms.org}</span>
-            <span className="roundbar__round"><span>Round {m.round} of {ms.rounds.length}{rd.theme ? ' · ' + rd.theme : ''}</span>
+            <span className="roundbar__round"><span>Round {m.round} of {ms.rounds.length}{theme ? ' · ' + theme.moment : ''}</span>
               <span className="roundbar__time"><Html html={I.clock} /><span className="num" aria-label="Time taken so far">{clock(Date.now() - m.startedAt)}</span></span>
             </span>
           </div>
@@ -312,7 +312,7 @@ export default function Round() {
           <div className="inter" role="dialog" aria-modal="true" aria-label={'Round ' + m.round + ' of ' + ms.rounds.length}>
             <p className="inter__n">Round {m.round} <small>of {ms.rounds.length}</small></p>
             <div className="stack stack--s"><h2 className="h3">Roles this round</h2><Roles round={m.round} /><p className="small muted">Reader, read the rest of this card and the next screen aloud.</p></div>
-            {theme && <div className="stack stack--s"><h2>{theme.name}</h2><p className="muted">{theme.line}</p><p className="small">This round helps you {theme.helps}</p></div>}
+            {theme && <div className="stack stack--s"><h2>{theme.moment}</h2><p className="small">This round helps you {theme.helps}</p><p className="muted">Habit: {theme.name}. {theme.line}</p></div>}
             <button className="btn" autoFocus onClick={closeInter}>Start round {m.round}</button>
           </div>
         </Overlay>
